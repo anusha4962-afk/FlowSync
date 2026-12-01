@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace Features</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f8;color:#141d2e;font:16px/1.4 Sora,"Avenir Next",Arial,sans-serif}
+.features{width:min(100% - 48px,1060px);margin:auto;padding:12px 0 96px}
+.microsoft{background:conic-gradient(#7fba00 0 25%,#ffb900 25% 50%,#00a4ef 50% 75%,#f25022 75%);position:relative}
+.microsoft:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 47%,white 47% 53%,transparent 53%),linear-gradient(90deg,transparent 47%,white 47% 53%,transparent 53%)}
+.intro{text-align:center;margin:clamp(62px,10vw,120px) 0 clamp(45px,6vw,76px)}
+.tag{display:inline-block;background:#def0ef;color:#006f67;padding:3px 8px;border-radius:5px;font-size:.75rem;line-height:1.15;letter-spacing:.02em}
+.intro .tag{background:#e1def8;color:#4734ce}
+h1,h2{font-size:clamp(24px,3vw,37px);line-height:1.32;font-weight:500;letter-spacing:-.035em;margin:21px 0 0}
+.row{display:grid;grid-template-columns:minmax(0, .74fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.4vw,62px)}
+.row+.row{margin-top:clamp(78px,15vw,184px)}
+.reverse{grid-template-columns:minmax(0,1fr) minmax(0,.74fr)}
+.reverse > .copy{grid-area:1/2}
+.reverse > .mock{grid-area:1/1}
+.copy p{color:#606465;max-width:34ch;margin:clamp(23px,4.4vw,55px) 0 0;font-size:clamp(15px,1.75vw,21px);line-height:1.42}
+.mock{font-size:clamp(10px,1.25vw,15px);min-width:0}
+.card{background:#fff;border-radius:13px;padding:clamp(8px,1.05vw,15px);min-width:0}
+.card h3{font-size:1.15em;line-height:1.2;font-weight:500;color:#111;margin:0 0 .95em}
+.automation,.analytics{display:grid;gap:clamp(8px,1.35vw,17px);grid-template-columns:minmax(0,2.16fr) minmax(0,1fr)}
+.stack{display:grid;gap:clamp(8px,1.35vw,17px)}
+.suggestions{display:flex;flex-direction:column}
+.suggestions h3{margin-bottom:auto;padding-bottom:1em}
+.suggestion{display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;background:#f7f8f8;padding:.55em;margin-bottom:.38em;border-radius:5px;font-size:.79em;min-height:6.4em;align-content:start}
+.suggestion:last-child{margin-bottom:0}
+.symbol{background:#ddf3f1;color:#008d81;display:grid;place-items:center;border-radius:5px;width:1.8em;height:1.8em;font-size:1.85em;grid-row:span 2}
+.suggestion span:nth-child(2){align-self:center}
+.apply{justify-self:end;background:#5dcbc1;color:#14352f;text-align:center;border:0;border-radius:4px;min-width:5.7em;padding:.35em;margin-top:.5em;font:inherit;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 160ms ease}
+.suggestions{overflow:hidden}
+.suggestions .apply:hover:not([aria-disabled]),.suggestions .apply:focus-visible{background:#008377;color:#fff;transform:translateY(-2px)}
+.apply:focus-visible{outline:2px solid #006f67;outline-offset:2px}
+.apply:active:not([aria-disabled]){transform:translateY(0)}
+.suggestion.is-exiting{animation:suggestion-out 230ms ease-in both;pointer-events:none}
+.suggestion.is-entering{animation:suggestion-in 300ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes suggestion-out{to{transform:translateX(32px);opacity:0}}
+@keyframes suggestion-in{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .suggestions .apply{transition:none;transform:none}
+ .suggestion.is-exiting,.suggestion.is-entering{animation-duration:1ms}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suggestion:nth-of-type(n+2) .apply{background:#dedede;color:#4d4d4d}
+.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8em;margin-top:1.55em}
+.app-tile{background:#fff;border:1px solid #edf0f3;border-radius:8px;display:grid;place-items:center;aspect-ratio:1;box-shadow:0 2px 5px #141d2e0e}
+.app-mark{position:relative;width:57%;aspect-ratio:1}
+.app-google{border-radius:50%;background:conic-gradient(from 310deg,#ea4335 0deg 100deg,#4285f4 100deg 188deg,#34a853 188deg 269deg,#fbbc05 269deg 310deg,#ea4335 310deg);clip-path:polygon(0 0,100% 0,100% 27%,63% 27%,63% 42%,100% 42%,100% 100%,0 100%)}
+.app-google:before{content:"";position:absolute;inset:23%;border-radius:50%;background:white}
+.app-google:after{content:"";position:absolute;left:48%;right:0;top:42%;height:18%;background:#4285f4}
+.app-adobe{background:#fa251c;border-radius:2px;overflow:hidden}
+.app-adobe:before{content:"";position:absolute;inset:0;background:white;clip-path:polygon(0 100%,39% 0,62% 0,100% 100%,77% 100%,50% 30%,34% 71%,53% 71%,63% 100%)}
+.app-slack i{position:absolute;top:0;left:0;width:46%;height:46%;transform-origin:109% 109%;color:#36c5f0}
+.app-slack i:before,.app-slack i:after{content:"";position:absolute;background:currentColor;height:44%;border-radius:99px}
+.app-slack i:before{width:100%;bottom:0;left:0}
+.app-slack i:after{width:44%;top:0;right:0;border-bottom-right-radius:0}
+.app-slack i:nth-child(2){transform:rotate(90deg);color:#2eb67d}
+.app-slack i:nth-child(3){transform:rotate(180deg);color:#ecb22e}
+.app-slack i:nth-child(4){transform:rotate(270deg);color:#e01e5a}
+.task-title{display:flex;align-items:center;gap:.5em}
+.task-title .symbol{font-size:1.2em;flex:none}
+dl{display:grid;grid-template-columns:1fr auto;gap:.45em .3em;margin:2.4em 0 0;font-size:.95em}
+dd{margin:0}
+@media(prefers-reduced-motion:no-preference){
+ .automation-row.is-revealing :is(.copy,.suggestions,.integrated-apps,.completed-tasks){animation:task-reveal 280ms ease-out both;animation-delay:var(--reveal-delay)}
+ .collaboration-row.is-revealing .copy,
+ .collaboration-row.is-revealing .card{animation:task-reveal 280ms ease-out both;animation-delay:var(--reveal-delay,0ms)}
+ .collaboration-row .team-goals{--reveal-delay:300ms}
+ .collaboration-row .project-team{--reveal-delay:600ms}
+ .automation-row .copy{--reveal-delay:0ms}
+ .automation-row .suggestions{--reveal-delay:300ms}
+ .integrated-apps{--reveal-delay:600ms}
+ .completed-tasks{--reveal-delay:1100ms}
+ .automation-row.is-revealing .app-tile{animation:task-check-in 300ms cubic-bezier(.2,.75,.35,1.35) both;animation-delay:var(--pop-delay)}
+ .app-tile:nth-child(1){--pop-delay:720ms}
+ .app-tile:nth-child(2){--pop-delay:800ms}
+ .app-tile:nth-child(3){--pop-delay:880ms}
+ .app-tile:nth-child(4){--pop-delay:960ms}
+ .automation-row.is-revealing .task-title .symbol{animation:task-check-in 280ms cubic-bezier(.2,.75,.35,1.25) 1230ms both}
+ .automation-row.is-revealing :is(.task-title .task-heading,.task-stats > *){animation:task-reveal 260ms ease-out both;animation-delay:var(--reveal-delay)}
+ .task-heading{--reveal-delay:1470ms}
+ .task-stats > :nth-child(-n+2){--reveal-delay:1660ms}
+ .task-stats > :nth-child(3),.task-stats > :nth-child(4){--reveal-delay:1780ms}
+ .task-stats > :nth-child(n+5){--reveal-delay:1900ms}
+}
+@keyframes task-check-in{
+ from{opacity:0;transform:scale(.45)}
+ to{opacity:1;transform:scale(1)}
+}
+@keyframes task-reveal{
+ from{opacity:0;transform:translateY(5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.goal{display:grid;grid-template-columns:auto minmax(0,1.18fr) auto minmax(38px,1fr);gap:.45em;align-items:center;background:#f6f7f8;border-radius:7px;padding:.58em;margin-top:.35em}
+.goal-text{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.percent{font-size:.8em;font-variant-numeric:tabular-nums;min-width:3.5ch;text-align:right}
+.track{background:#e2f2f1;border-radius:99px;height:.9em;overflow:hidden}
+.track i{display:block;height:100%;background:#12b4a6;border-radius:inherit;transform:scaleX(var(--goal-fill,1));transform-origin:left center}
+.avatars{display:flex;padding-top:.4em;padding-left:0;isolation:isolate}
+.avatar{display:grid;place-items:center;width:min(clamp(26px,4.5vw,53px),calc((100% + 5.1em)/12));aspect-ratio:1;border-radius:50%;background:var(--avatar,#182134);border:2px solid white;color:white;font-size:1.46em;line-height:1;margin-left:-.32em;flex-shrink:0}
+.avatar:first-child{margin-left:0}
+.project-avatars .avatar{position:relative;border:0;background:transparent}
+ .project-avatars .avatar-face{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;border:2px solid white;background:var(--avatar,#182134);pointer-events:none;transition:transform 200ms ease-in 120ms}
+.project-avatars .portrait{background-image:url("./project-portraits.jpg");background-size:200% 200%;background-position:var(--portrait-position)}
+@media(hover:hover){
+ .project-avatars .avatar:hover .avatar-face{transform:translateY(-6px);transition-delay:0ms}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-avatars .avatar-face{transition:none}
+ .project-avatars .avatar:hover .avatar-face{transform:none}
+}
+.goal .avatar{width:1.95em;font-size:.9em}
+.goal .avatars{padding:0}
+.analytics{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);--purple:#5142df;--pale:#f0effc}
+.columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55em;height:clamp(100px,15.1vw,183px)}
+.column{position:relative;border-radius:7px;background:var(--pale);display:flex;flex-direction:column;justify-content:end;align-items:center;color:#4332db;font-size:.84em}
+.column span{padding-bottom:.55em}
+.column i{height:calc(var(--height) * var(--chart-progress,1));width:100%;background:var(--purple);border-radius:7px}
+.ring{width:100%;max-width:183px;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 7deg,var(--purple) 0 calc(90% * var(--chart-progress,1)),var(--pale) 0);position:relative;color:#4533e4;font-size:1.6em;font-weight:700}
+.ring:before{content:"";position:absolute;inset:13%;background:var(--pale);border-radius:50%}
+.ring span{position:relative}
+.distribution{grid-column:1/-1}
+.distribution small{color:#606465;font-size:.72em}
+.score{height:2.25em;background:var(--pale);border-radius:99px;display:flex;align-items:center;gap:1em;margin-top:.55em;color:#4332db;font-size:.95em}
+.score i{height:100%;width:calc(var(--width) * var(--chart-progress,1));border-radius:99px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--division) - 1px),#c5bdfa calc(var(--division) - 1px) var(--division)),var(--score-color,var(--purple))}
+@media(hover:hover){
+ .score .highlight-pill:hover{--score-color:#f5c842}
+}
+.ring:after,.ring span:after{content:"";position:absolute;top:0;left:43.5%;width:13%;aspect-ratio:1;border-radius:50%;background:var(--purple);transform-origin:50% 384.615%;opacity:clamp(0,calc(var(--chart-progress,1) * 30),1)}
+.ring:after{transform:rotate(7deg)}
+.ring span{display:grid;place-items:center;width:100%;height:100%}
+.ring span:after{transform:rotate(calc(7deg + 324deg * var(--chart-progress,1)))}
+.security{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(8px,1.35vw,17px);--security:#0db4a5}
+.security-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em;text-align:center;font-size:.77em;line-height:1.24}
+.security-mark{position:relative;display:grid;place-items:center;width:2.15em;height:2.05em;margin:0 auto .45em;background:var(--security);color:#fff;border-radius:.36em;font-size:1.35em}
+.mark-lock{height:1.3em;margin-top:.75em;letter-spacing:.03em}
+.mark-lock:before{content:"";position:absolute;top:-.85em;width:1.12em;height:.95em;border:.17em solid var(--security);border-radius:.7em .7em 0 0}
+.mark-shield{clip-path:polygon(50% 0,96% 15%,96% 54%,83% 76%,65% 93%,50% 100%,34% 93%,16% 76%,4% 54%,4% 15%)}
+.mark-sso{outline:1px solid #fff;outline-offset:-.32em}
+.mark-id{height:1.65em;margin-top:.2em;margin-bottom:.65em}
+.login-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;color:#666976;font-size:.72em}
+.login-preview input{display:block;width:100%;min-width:0;padding:.5em .75em;margin-top:.6em;background:#f2f2f3;border:1px solid transparent;border-radius:8px;color:#141d2e;font:inherit}
+.login-preview input:focus-visible{outline:2px solid #00897f;outline-offset:1px}
+.protection{display:flex;flex-direction:column}
+.protection-shield{position:relative;width:76%;max-width:150px;aspect-ratio:.9;margin:auto;background:#8bdad3;border-radius:43% 43% 52% 52% / 23% 23% 53% 53%;clip-path:polygon(50% 0,98% 14%,100% 40%,100% 61%,87% 86%,65% 100%,35% 100%,13% 86%,0 61%,0 40%,2% 14%)}
+.protection-shield:before,.protection-shield:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:var(--security)}
+.protection-shield:before{width:22%;aspect-ratio:1;top:25%;border-radius:50%}
+.protection-shield:after{width:45%;height:20%;top:55%;border-radius:55% 55% 35% 35%}
+.activity{grid-column:1/-1}
+.activity-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.6em;background:#f6f7f8;border-radius:8px;padding:.45em .6em;margin-top:.4em;font-size:.88em}
+.activity-row:nth-of-type(2){color:#4e5560}
+.activity-row:nth-of-type(3){color:#666d79;background:#f9fafb}
+.activity-photo{width:2.15em;aspect-ratio:1;border-radius:50%;background:url("./project-portraits.jpg") var(--portrait-position)/200%}
+.activity-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.activity-time{white-space:nowrap;font-size:.79em}
+.activity-time b{color:#00897f;font-size:1.2em}
+@keyframes security-pop{
+ from{opacity:0;transform:scale(.45)}
+ 70%{transform:scale(1.13)}
+ to{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .security-mark{transition:transform 180ms ease-out}
+ .security-row.is-revealing .security-mark{animation:security-pop 320ms ease-out backwards;animation-delay:calc(var(--detail-delay,0ms) + var(--icon-delay,90ms))}
+ .security-features > :nth-child(2){--icon-delay:155ms}
+ .security-features > :nth-child(3){--icon-delay:220ms}
+ .security-features > :nth-child(4){--icon-delay:285ms}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .security-features > div:hover .security-mark{transform:translateY(-3px) scale(1.1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .detail-row.is-revealing .copy,.detail-row.is-revealing .card{animation:task-reveal 280ms ease-out both;animation-delay:var(--detail-delay,0ms)}
+ .analytics .card:nth-child(1),.security-features-card{--detail-delay:300ms}
+ .analytics .card:nth-child(2){--detail-delay:450ms}
+ .analytics .card:nth-child(3){--detail-delay:600ms}
+ .security-login-card{--detail-delay:690ms}
+ .security .protection{--detail-delay:990ms}
+ .security .activity{--detail-delay:1310ms}
+ .security-row.is-revealing :is(.login-preview label,.activity-row){
+  animation:task-reveal 220ms ease-out backwards;
+  animation-delay:calc(var(--detail-delay) + var(--layer-delay,90ms))
+ }
+ .login-preview label:nth-child(2),.activity-row:nth-of-type(2){--layer-delay:170ms}
+ .activity-row:nth-of-type(3){--layer-delay:250ms}
+ .security-row.is-revealing .protection-shield{
+  animation:security-pop 300ms ease-out backwards;
+  animation-delay:calc(var(--detail-delay) + 110ms)
+ }
+}
+@media(max-width:820px){
+ .features{width:min(100% - 48px,640px);padding-bottom:64px}
+ .row,.reverse{grid-template-columns:minmax(0,1fr);gap:24px}
+ .reverse > .copy,.reverse > .mock{grid-area:auto}
+ .row+.row{margin-top:72px}
+ h2{margin-top:12px}
+ .copy p{max-width:50ch;margin-top:15px;font-size:1rem}
+ .mock{font-size:.875rem}
+ .card{padding:12px}
+ .suggestion{grid-template-columns:auto minmax(0,1fr);font-size:.8125rem}
+ .apply{min-height:44px;padding-inline:.8em}
+ .login-preview input{min-height:44px;font-size:1rem}
+}
+@media(max-width:520px){
+ body{background:#fff}
+ .features{width:calc(100% - 32px);padding:0 0 64px}
+ .intro{margin:40px 0 56px}
+ .intro h1{margin:14px auto 0;font-size:clamp(18px,5.3vw,26px);letter-spacing:-.04em}
+ .row{gap:24px}
+ .row > .mock{order:-1;font-size:clamp(.625rem,2.7vw,.8125rem)}
+ .row+.row{margin-top:clamp(60px,16vw,84px);padding-top:clamp(60px,16vw,84px);border-top:1px solid #e0e3e6}
+ .copy h2{font-size:clamp(22px,7vw,32px)}
+ .copy p{margin-top:16px;line-height:1.48}
+ .row .card{padding:7px}
+ .automation,.analytics,.security{gap:8px}
+ .automation{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+ .automation .stack{gap:7px}
+ .suggestions h3{margin-bottom:.95em;padding-bottom:0}
+ .suggestion{font-size:.8em;min-height:5.5em;gap:.15em .65em}
+ .apply{min-height:24px;padding-inline:.55em}
+ .app-grid{gap:.45em;margin-top:0}
+ .task-stats{margin-top:1em}
+ .goal{grid-template-columns:auto minmax(0,1.15fr) auto minmax(28px,1fr)}
+ .project-avatars .avatar{width:min(9vw,calc((100% + 5.1em)/12))}
+ .columns{height:clamp(96px,30vw,148px)}
+ .ring{max-width:clamp(96px,31vw,148px)}
+ .protection-shield{max-width:clamp(76px,27vw,124px)}
+ .login-preview{gap:.6em}
+ .login-preview input{min-height:34px;font-size:1rem}
+ .login-preview input::placeholder{font-size:.625rem}
+ .activity-row{gap:.38em}
+ .activity-time{font-size:.76em}
+}
+@media(max-width:360px){
+ .features{width:calc(100% - 24px)}
+ .security-features{gap:.2em;font-size:.72em}
+ .activity-row{grid-template-columns:auto minmax(0,1fr) auto auto}
+ .activity-time{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main class="features" aria-labelledby="features-title">
+  <header class="intro">
+    <span class="tag">FEATURES</span>
+    <h1 id="features-title">Everything your team<br> needs, in one workspace</h1>
+  </header>
+  <section class="row automation-row" aria-labelledby="automation-title">
+    <div class="copy">
+      <span class="tag">SMART TASK AUTOMATION</span>
+      <h2 id="automation-title">Less admin, more action</h2>
+      <p>Automate repetitive tasks, approvals, and reminders so your team spends less time on admin work and more time on projects that actually move the needle.</p>
+    </div>
+    <div class="mock automation">
+      <div class="card suggestions">
+        <h3>AI Suggestions</h3>
+        <div class="suggestion"><b class="symbol" aria-hidden="true">▤</b><span>When status changes to Review required, then add comment and mention Mary L</span><button class="apply" type="button">Apply</button></div>
+        <div class="suggestion"><b class="symbol" aria-hidden="true">◕</b><span>When sprint ends, then generate weekly progress report</span><button class="apply" type="button">Apply</button></div>
+        <div class="suggestion"><b class="symbol" aria-hidden="true">▦</b><span>When invoice is approved, then trigger payment workflow</span><button class="apply" type="button">Apply</button></div>
+      </div>
+      <div class="visually-hidden" role="status" id="suggestion-status"></div>
+      <div class="stack">
+        <div class="card integrated-apps">
+          <h3>Integrated Apps</h3>
+          <div class="app-grid" role="img" aria-label="Google, Microsoft, Adobe, and Slack">
+            <span class="app-tile"><b class="app-mark app-google"></b></span>
+            <span class="app-tile"><b class="app-mark microsoft"></b></span>
+            <span class="app-tile"><b class="app-mark app-adobe"></b></span>
+            <span class="app-tile"><b class="app-mark app-slack"><i></i><i></i><i></i><i></i></b></span>
+          </div>
+        </div>
+        <div class="card completed-tasks">
+          <h3 class="task-title"><b class="symbol" aria-hidden="true">✓</b><span class="task-heading">Tasks Completed</span></h3>
+          <dl class="task-stats"><dt>Today</dt><dd>34</dd><dt>This Week</dt><dd>450</dd><dt>This Month</dt><dd>1,280</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="row reverse collaboration-row" aria-labelledby="collab-title">
+    <div class="copy">
+      <span class="tag">REAL-TIME COLLABORATION</span>
+      <h2 id="collab-title">Work together, live</h2>
+      <p>Chat, share files, and co-edit tasks together in real time, with every update instantly visible across your team, no matter where everyone's working from.</p>
+    </div>
+    <div class="mock stack">
+      <div class="card team-goals">
+        <h3>Team Goals</h3>
+        <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#9d3540">ML</span><span class="avatar" style="--avatar:#626393">AL</span></div><span class="goal-text">Become PCI-QSA certified in compliance</span><span class="percent" aria-hidden="true">72%</span><span class="track" role="progressbar" aria-label="Become PCI-QSA certified in compliance" aria-valuenow="72"><i style="width:72%"></i></span></div>
+        <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#805856">SK</span><span class="avatar">JS</span></div><span class="goal-text">Draft mgmt accounts by workstream</span><span class="percent" aria-hidden="true">50%</span><span class="track" role="progressbar" aria-label="Draft mgmt accounts by workstream" aria-valuenow="50"><i style="width:50%"></i></span></div>
+        <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#806866">PD</span><span class="avatar" style="--avatar:#496a8f">DB</span></div><span class="goal-text">Complete my credited ISO training</span><span class="percent" aria-hidden="true">30%</span><span class="track" role="progressbar" aria-label="Complete my credited ISO training" aria-valuenow="30"><i style="width:30%"></i></span></div>
+      </div>
+      <div class="card project-team">
+        <h3>Working on Project</h3>
+        <div class="avatars project-avatars" role="img" aria-label="Twelve project team members">
+          <span class="avatar" style="--avatar:#5b5a63"><span class="avatar-face portrait" style="--portrait-position:0 0" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#ed970e"><span class="avatar-face">ID</span></span><span class="avatar" style="--avatar:#626393"><span class="avatar-face portrait" style="--portrait-position:100% 0" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#805856"><span class="avatar-face">SK</span></span><span class="avatar" style="--avatar:#6d7369"><span class="avatar-face portrait" style="--portrait-position:0 100%" aria-hidden="true"></span></span><span class="avatar"><span class="avatar-face">JS</span></span><span class="avatar" style="--avatar:#9d3540"><span class="avatar-face">ML</span></span><span class="avatar" style="--avatar:#806866"><span class="avatar-face">PD</span></span><span class="avatar" style="--avatar:#496a8f"><span class="avatar-face portrait" style="--portrait-position:100% 100%" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#078e83"><span class="avatar-face">AK</span></span><span class="avatar"><span class="avatar-face">JS</span></span><span class="avatar" style="--avatar:#ed970e"><span class="avatar-face">ID</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="row detail-row" aria-labelledby="analytics-title">
+    <div class="copy">
+      <span class="tag">PROJECT ANALYTICS</span>
+      <h2 id="analytics-title">Data-driven decision making</h2>
+      <p>Track progress, spot bottlenecks early, and make faster, smarter decisions with clear visual dashboards that turn raw project data into actionable insights.</p>
+    </div>
+    <div class="mock analytics">
+      <div class="card">
+        <h3>Manager review assessment score</h3>
+        <div class="columns" role="img" aria-label="Five scores: zero, 7.19, 21.18, 5.18, and 6.9">
+          <div class="column" style="--height:0%"><span>0%</span><i></i></div>
+          <div class="column" style="--height:38%"><span>7,19</span><i></i></div>
+          <div class="column" style="--height:71%"><span>21,18</span><i></i></div>
+          <div class="column" style="--height:13%"><span>5,18</span><i></i></div>
+          <div class="column" style="--height:27%"><span>6,9</span><i></i></div>
+        </div>
+      </div>
+      <div class="card"><h3>Participation</h3><div class="ring" role="img" aria-label="90% participation"><span>90%</span></div></div>
+      <div class="card distribution">
+        <h3>Assessment score distribution</h3><small>SELF REFLECTION</small>
+        <div class="score" role="img" aria-label="Self reflection score: 3.12"><i class="highlight-pill" style="--width:79%;--division:25%"></i><span>3,12</span></div>
+        <div class="score" role="img" aria-label="Self reflection score: 3"><i style="--width:59%;--division:33.333%"></i><span>3</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="row reverse detail-row security-row" aria-labelledby="security-title">
+    <div class="copy">
+      <span class="tag">ENTERPRISE SECURITY</span>
+      <h2 id="security-title">Protection built right in</h2>
+      <p>Protect every project with end-to-end encryption, role-based access controls, and compliance standards your IT team can trust, without slowing your workflow down.</p>
+    </div>
+    <div class="mock security">
+      <div class="stack security-stack">
+        <div class="card security-features-card">
+          <h3>Safety &amp; Security Features</h3>
+          <div class="security-features">
+            <div><b class="security-mark mark-lock" aria-hidden="true">•••</b>AES-256<br>Encryption</div>
+            <div><b class="security-mark mark-shield" aria-hidden="true">✓</b>SOC 2<br>Type II</div>
+            <div><b class="security-mark mark-sso" aria-hidden="true">═</b>SSO<br>Enabled</div>
+            <div><b class="security-mark mark-id" aria-hidden="true">● ≡</b>Role-Based<br>Access</div>
+          </div>
+        </div>
+        <div class="card security-login-card">
+          <h3>Log in Securely</h3>
+          <form class="login-preview" aria-label="Example login" autocomplete="off">
+            <label>Username<input type="text" placeholder="Enter username" autocapitalize="none" spellcheck="false"></label>
+            <label>Password<input type="password" placeholder="Enter password" autocomplete="new-password"></label>
+            <button type="submit" hidden>Reset example login</button>
+          </form>
+        </div>
+      </div>
+      <div class="card protection">
+        <h3>Protection</h3>
+        <div class="protection-shield" aria-hidden="true"></div>
+      </div>
+      <div class="card activity">
+        <h3>Last Active and Working Hours</h3>
+        <div class="activity-row">
+          <span class="activity-photo" style="--portrait-position:100% 0" aria-hidden="true"></span>
+          <span class="activity-name">R Whitefield, Marketing Head</span>
+          <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+          <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+        </div>
+        <div class="activity-row">
+          <span class="activity-photo" style="--portrait-position:0 0" aria-hidden="true"></span>
+          <span class="activity-name">Emma Winter, Finance Head</span>
+          <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+          <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+        </div>
+        <div class="activity-row">
+          <span class="activity-photo" style="--portrait-position:0 100%" aria-hidden="true"></span>
+          <span class="activity-name">Complete my credited ISO…</span>
+          <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+          <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const suggestions = document.querySelector('.suggestions')
+  const suggestionStatus = document.querySelector('#suggestion-status')
+  const replacementSuggestions = [
+    'When a task is overdue, then remind its assignee',
+    'When a brief is ready, then notify the project channel',
+    'When a milestone is complete, then send a summary to the team',
+    'When a request is approved, then create a follow-up task',
+    ...Array.from(suggestions.querySelectorAll('.suggestion > span'), (text) => text.textContent),
+  ]
+  let nextSuggestion = 0
+
+  suggestions.addEventListener('click', async (event) => {
+    const button = event.target.closest('.apply')
+    if (!button || button.hasAttribute('aria-disabled')) return
+
+    const suggestion = button.closest('.suggestion')
+    const description = suggestion.querySelector('span')
+    const replacement = replacementSuggestions[nextSuggestion]
+    nextSuggestion = (nextSuggestion + 1) % replacementSuggestions.length
+
+    button.setAttribute('aria-disabled', 'true')
+    suggestion.classList.add('is-exiting')
+    await Promise.allSettled(suggestion.getAnimations().map((animation) => animation.finished))
+
+    description.textContent = replacement
+    suggestion.classList.replace('is-exiting', 'is-entering')
+    suggestionStatus.textContent = 'Suggestion applied. New suggestion: ' + replacement
+
+    await Promise.allSettled(suggestion.getAnimations().map((animation) => animation.finished))
+    suggestion.classList.remove('is-entering')
+    button.removeAttribute('aria-disabled')
+  })
+
+  const collaboration = document.querySelector('.collaboration-row')
+  const teamGoals = collaboration.querySelector('.team-goals')
+  const goalRows = teamGoals.querySelectorAll('.goal')
+  const goalAnimations = []
+  const goalMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  for (const goal of goalRows) {
+    const percent = goal.querySelector('.percent')
+    const track = goal.querySelector('.track')
+    const target = Number(track.getAttribute('aria-valuenow'))
+    let frame
+
+    function updateProgress(progress) {
+      percent.textContent = Math.round(target * progress) + '%'
+      track.style.setProperty('--goal-fill', progress)
+    }
+
+    function animateProgress() {
+      if (goalMotion.matches) return
+      cancelAnimationFrame(frame)
+      updateProgress(0)
+      const start = performance.now()
+      const duration = 700
+
+      function tick(now) {
+        const elapsed = goalMotion.matches ? 1 : Math.min((now - start) / duration, 1)
+        updateProgress(1 - (1 - elapsed) ** 3)
+        if (elapsed < 1) frame = requestAnimationFrame(tick)
+      }
+
+      frame = requestAnimationFrame(tick)
+    }
+
+    goalAnimations.push(animateProgress)
+    goal.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') animateProgress()
+    })
+  }
+
+  teamGoals.addEventListener('animationstart', () => {
+    for (const animate of goalAnimations) animate()
+  }, {once: true})
+
+  for (const card of document.querySelectorAll('.analytics .card')) {
+    const charts = Array.from(card.querySelectorAll('.column, .ring, .score'), (chart) => {
+      const label = chart.querySelector('span')
+      const finalLabel = label.textContent
+      const target = Number.parseFloat(finalLabel.replace(',', '.'))
+      const precision = finalLabel.split(',')[1]?.length ?? 0
+      const suffix = finalLabel.endsWith('%') ? '%' : ''
+      let frame
+
+      function updateChart(progress) {
+        chart.style.setProperty('--chart-progress', progress)
+        label.textContent = progress === 1
+          ? finalLabel
+          : (target * progress).toFixed(precision).replace('.', ',') + suffix
+      }
+
+      function animateChart(duration = 720) {
+        if (goalMotion.matches) return
+        cancelAnimationFrame(frame)
+        updateChart(0)
+        const start = performance.now()
+
+        function tick(now) {
+          const elapsed = goalMotion.matches ? 1 : Math.min((now - start) / duration, 1)
+          updateChart(1 - (1 - elapsed) ** 3)
+          if (elapsed < 1) frame = requestAnimationFrame(tick)
+        }
+
+        frame = requestAnimationFrame(tick)
+      }
+
+      if (!chart.classList.contains('score')) {
+        chart.addEventListener('pointerenter', (event) => {
+          if (event.pointerType !== 'touch') animateChart(1200)
+        })
+      }
+
+      return animateChart
+    })
+
+    card.addEventListener('animationstart', () => {
+      for (const animate of charts) animate()
+    }, {once: true})
+  }
+
+  const loginPreview = document.querySelector('.login-preview')
+  loginPreview.addEventListener('submit', (event) => {
+    event.preventDefault()
+    loginPreview.reset()
+  })
+
+  document.querySelector('.automation-row').classList.add('is-revealing')
+
+  const mobileLayout = window.matchMedia('(max-width: 520px)')
+
+  if ('IntersectionObserver' in window) {
+    const revealSections = document.querySelectorAll('.collaboration-row, .detail-row')
+    const observer = new IntersectionObserver((entries) => {
+      if (mobileLayout.matches || goalMotion.matches) return
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('is-revealing')
+        observer.unobserve(entry.target)
+      }
+    })
+
+    function syncSectionReveals() {
+      observer.disconnect()
+      if (mobileLayout.matches || goalMotion.matches) {
+        for (const section of revealSections) section.classList.remove('is-revealing')
+        return
+      }
+
+      for (const section of revealSections) {
+        if (!section.classList.contains('is-revealing')) observer.observe(section)
+      }
+    }
+
+    syncSectionReveals()
+    mobileLayout.addEventListener('change', syncSectionReveals)
+    goalMotion.addEventListener('change', syncSectionReveals)
+  }
+</script>
+</body>
+</html>
