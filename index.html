@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowSync | AI-Powered Project Collaboration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&amp;display=swap">
+<style>
+:root{
+ --page-gutter:clamp(16px,2.6vw,32px);
+ --panel-gutter:clamp(12px,2vw,28px);
+ --detail-gap:clamp(8px,1.2vw,16px);
+ --card-gap:clamp(12px,1.55vw,22px);
+ --heading-gap:clamp(36px,5.7vw,76px);
+ --radius-small:6px;
+ --radius-inset:8px;
+ --radius-card:12px;
+ --radius-panel:clamp(16px,1.8vw,24px)
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f8;color:#141d2e;font:16px/1.4 Sora,"Avenir Next",Arial,sans-serif}
+.features{width:min(calc(100% - 2 * var(--page-gutter)),1060px);margin-inline:auto}
+.microsoft{background:conic-gradient(#7fba00 0 25%,#ffb900 25% 50%,#00a4ef 50% 75%,#f25022 75%);position:relative}
+.microsoft:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 47%,white 47% 53%,transparent 53%),linear-gradient(90deg,transparent 47%,white 47% 53%,transparent 53%)}
+.intro{text-align:center;margin:clamp(62px,10vw,120px) 0 clamp(45px,6vw,76px)}
+.tag{display:inline-block;background:#def0ef;color:#006f67;padding:3px 8px;border-radius:var(--radius-small);font-size:.75rem;line-height:1.15;letter-spacing:.02em}
+.intro .tag{background:#e1def8;color:#4734ce}
+h1,h2{font-size:clamp(24px,3vw,37px);line-height:1.32;font-weight:500;letter-spacing:-.035em;margin:21px 0 0}
+.row{display:grid;grid-template-columns:minmax(0, .74fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.4vw,62px)}
+.reverse{grid-template-columns:minmax(0,1fr) minmax(0,.74fr)}
+.reverse > .copy{grid-area:1/2}
+.reverse > .feature-visual{grid-area:1/1}
+.copy .motion-copy{margin-block-start:clamp(23px,4.4vw,55px)}
+.copy p{color:#606465;max-width:34ch;margin:0;font-size:clamp(15px,1.75vw,21px);line-height:1.42}
+.mock{font-size:clamp(10px,1.25vw,15px);min-width:0}
+.card{background:#fff;border-radius:var(--radius-card);padding:clamp(8px,1.05vw,15px);min-width:0}
+.card h3{font-size:1.15em;line-height:1.2;font-weight:500;color:#111;margin:0 0 .95em}
+.automation,.analytics{display:grid;gap:var(--detail-gap);grid-template-columns:minmax(0,2.16fr) minmax(0,1fr)}
+.stack{display:grid;gap:var(--detail-gap)}
+.automation-row > .feature-visual{width:min(100%,34rem);justify-self:end}
+.automation{align-items:stretch}
+.automation .app-grid{width:min(100%,7.25rem);margin-top:0}
+.automation .task-stats{margin-top:1.1em}
+.suggestions{display:grid;grid-template-rows:auto repeat(3,minmax(min-content,1fr));gap:clamp(4px,.55vw,7px);border:1px solid #e5e9ed;box-shadow:0 1px 3px #141d2e0a;overflow:hidden}
+.suggestions h3{margin:0 0 .2em}
+.suggestion{display:grid;justify-self:center;width:calc(100% - clamp(2px,1vw,10px));grid-template-columns:auto minmax(0,1fr);gap:.18em .7em;background:#f7f8f8;padding:.45em .55em;border-radius:var(--radius-inset);font-size:.79em;align-content:center}
+.symbol{background:#ddf3f1;color:#008d81;display:grid;place-items:center;border-radius:var(--radius-small);width:1.8em;height:1.8em;font-size:1.85em;grid-row:span 2}
+.suggestion span:nth-child(2){align-self:center;overflow-wrap:anywhere}
+.apply{justify-self:end;background:#5dcbc1;color:#14352f;text-align:center;border:0;border-radius:var(--radius-small);min-width:5.2em;padding:.35em;margin-top:.1em;font:inherit;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 160ms ease}
+.suggestions .apply:is(.is-hovered,:hover:not(:where(.tracks-pointer *))):not([aria-disabled]),.suggestions .apply:focus-visible{background:#008377;color:#fff;transform:translateY(-2px)}
+.apply:focus-visible{outline:2px solid #006f67;outline-offset:2px}
+.apply:active:not([aria-disabled]){transform:translateY(0)}
+.suggestion.is-exiting{animation:suggestion-out 230ms ease-in both;pointer-events:none}
+.suggestion.is-entering{animation:suggestion-in 300ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes suggestion-out{to{transform:translateX(32px);opacity:0}}
+@keyframes suggestion-in{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .suggestions .apply{transition:none;transform:none}
+ .suggestion.is-exiting,.suggestion.is-entering{animation-duration:1ms}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suggestion:nth-of-type(n+2) .apply{background:#dedede;color:#4d4d4d}
+.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8em;margin-top:1.55em}
+.app-tile{background:#fff;border:1px solid #edf0f3;border-radius:var(--radius-inset);display:grid;place-items:center;aspect-ratio:1;box-shadow:0 2px 5px #141d2e0e}
+.app-mark{position:relative;width:57%;aspect-ratio:1}
+.app-google{border-radius:50%;background:conic-gradient(from 310deg,#ea4335 0deg 100deg,#4285f4 100deg 188deg,#34a853 188deg 269deg,#fbbc05 269deg 310deg,#ea4335 310deg);clip-path:polygon(0 0,100% 0,100% 27%,63% 27%,63% 42%,100% 42%,100% 100%,0 100%)}
+.app-google:before{content:"";position:absolute;inset:23%;border-radius:50%;background:white}
+.app-google:after{content:"";position:absolute;left:48%;right:0;top:42%;height:18%;background:#4285f4}
+.app-adobe{background:#fa251c;border-radius:2px;overflow:hidden}
+.app-adobe:before{content:"";position:absolute;inset:0;background:white;clip-path:polygon(0 100%,39% 0,62% 0,100% 100%,77% 100%,50% 30%,34% 71%,53% 71%,63% 100%)}
+.app-slack i{position:absolute;top:0;left:0;width:46%;height:46%;transform-origin:109% 109%;color:#36c5f0}
+.app-slack i:before,.app-slack i:after{content:"";position:absolute;background:currentColor;height:44%;border-radius:99px}
+.app-slack i:before{width:100%;bottom:0;left:0}
+.app-slack i:after{width:44%;top:0;right:0;border-bottom-right-radius:0}
+.app-slack i:nth-child(2){transform:rotate(90deg);color:#2eb67d}
+.app-slack i:nth-child(3){transform:rotate(180deg);color:#ecb22e}
+.app-slack i:nth-child(4){transform:rotate(270deg);color:#e01e5a}
+.task-title{display:flex;align-items:center;gap:.5em}
+.task-title .symbol{font-size:1.2em;flex:none}
+dl{display:grid;grid-template-columns:1fr auto;gap:.45em .3em;margin:2.4em 0 0;font-size:.95em}
+dd{margin:0}
+.goal{display:grid;grid-template-columns:auto minmax(0,1.18fr) auto minmax(38px,1fr);gap:.45em;align-items:center;background:#f6f7f8;border-radius:var(--radius-inset);padding:.58em;margin-top:.35em}
+.goal-text{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.percent{font-size:.8em;font-variant-numeric:tabular-nums;min-width:3.5ch;text-align:right}
+.track{background:#e2f2f1;border-radius:99px;height:.9em;overflow:hidden}
+.track i{display:block;height:100%;background:#12b4a6;border-radius:inherit;transform:scaleX(var(--goal-fill,1));transform-origin:left center}
+.avatars{display:flex;padding-top:.4em;padding-left:0;isolation:isolate}
+.avatar{display:grid;place-items:center;width:min(clamp(26px,4.5vw,53px),calc((100% + 5.1em)/12));aspect-ratio:1;border-radius:50%;background:var(--avatar,#182134);border:2px solid white;color:white;font-size:1.46em;line-height:1;margin-left:-.32em;flex-shrink:0}
+.avatar:first-child{margin-left:0}
+.project-avatars{padding-top:calc(.4em + 6px)}
+.project-avatars .avatar{position:relative;border:0;background:transparent}
+ .project-avatars .avatar-face{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;border:2px solid white;background:var(--avatar,#182134);pointer-events:none;transition:transform 800ms cubic-bezier(.4,0,.6,1) 120ms}
+.project-avatars .portrait{background-image:url("./project-portraits.jpg");background-size:200% 200%;background-position:var(--portrait-position)}
+@media(any-hover:hover){
+ .project-avatars .avatar:hover .avatar-face{transform:translateY(-20px);transition:transform 150ms linear}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-avatars .avatar-face{transition:none}
+ .project-avatars .avatar:hover .avatar-face{transform:none;transition:none}
+}
+.goal .avatar{width:1.95em;font-size:.9em}
+.goal .avatars{padding:0}
+.analytics{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);--purple:#5142df;--pale:#f0effc}
+.columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55em;height:clamp(100px,15.1vw,183px)}
+.column{position:relative;border-radius:7px;background:var(--pale);display:flex;flex-direction:column;justify-content:end;align-items:center;color:#4332db;font-size:.84em}
+.column span{padding-bottom:.55em}
+.column i{height:calc(var(--height) * var(--chart-progress,1));width:100%;background:var(--purple);border-radius:7px}
+.ring{width:100%;max-width:183px;aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 7deg,var(--purple) 0 calc(90% * var(--chart-progress,1)),var(--pale) 0);position:relative;color:#4533e4;font-size:1.6em;font-weight:700}
+.ring:before{content:"";position:absolute;inset:13%;background:var(--pale);border-radius:50%}
+.ring span{position:relative}
+.distribution{grid-column:1/-1}
+.distribution small{color:#606465;font-size:.72em}
+.score{height:2.25em;background:var(--pale);border-radius:99px;display:flex;align-items:center;gap:1em;margin-top:.55em;color:#4332db;font-size:.95em}
+.score-fill{display:flex;height:100%;width:var(--width);border-radius:inherit;overflow:hidden}
+.score-segment{flex:1;min-width:0;background:var(--purple)}
+.score-segment + .score-segment{box-shadow:inset 1px 0 #c5bdfa}
+@media(any-hover:hover){
+ .score-segment:is(.is-hovered,:hover:not(:where(.tracks-pointer *))){background:#f5c842}
+}
+.ring:after,.ring span:after{content:"";position:absolute;top:0;left:43.5%;width:13%;aspect-ratio:1;border-radius:50%;background:var(--purple);transform-origin:50% 384.615%;opacity:clamp(0,calc(var(--chart-progress,1) * 30),1)}
+.ring:after{transform:rotate(7deg)}
+.ring span{display:grid;place-items:center;width:100%;height:100%}
+.ring span:after{transform:rotate(calc(7deg + 324deg * var(--chart-progress,1)))}
+.security{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:var(--detail-gap);--security:#0db4a5}
+.security-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em;text-align:center;font-size:.77em;line-height:1.24}
+.security-mark{position:relative;display:grid;place-items:center;width:2.15em;height:2.05em;margin:0 auto .45em;background:var(--security);color:#fff;border-radius:.36em;font-size:1.35em}
+.mark-lock{height:1.3em;margin-top:.75em;letter-spacing:.03em}
+.mark-lock:before{content:"";position:absolute;top:-.85em;width:1.12em;height:.95em;border:.17em solid var(--security);border-radius:.7em .7em 0 0}
+.mark-shield{clip-path:polygon(50% 0,96% 15%,96% 54%,83% 76%,65% 93%,50% 100%,34% 93%,16% 76%,4% 54%,4% 15%)}
+.mark-sso{outline:1px solid #fff;outline-offset:-.32em}
+.mark-id{height:1.65em;margin-top:.2em;margin-bottom:.65em}
+.login-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;color:#666976;font-size:.72em}
+.login-preview input{display:block;width:100%;min-width:0;padding:.5em .75em;margin-top:.6em;background:#f2f2f3;border:1px solid transparent;border-radius:var(--radius-inset);color:#141d2e;font:inherit}
+.login-preview input:focus-visible{outline:2px solid #00897f;outline-offset:1px}
+.protection{display:flex;flex-direction:column}
+.protection-shield{position:relative;width:76%;max-width:150px;aspect-ratio:.9;margin:auto;background:#8bdad3;border-radius:43% 43% 52% 52% / 23% 23% 53% 53%;clip-path:polygon(50% 0,98% 14%,100% 40%,100% 61%,87% 86%,65% 100%,35% 100%,13% 86%,0 61%,0 40%,2% 14%)}
+.protection-shield:before,.protection-shield:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:var(--security)}
+.protection-shield:before{width:22%;aspect-ratio:1;top:25%;border-radius:50%}
+.protection-shield:after{width:45%;height:20%;top:55%;border-radius:55% 55% 35% 35%}
+.activity{grid-column:1/-1}
+.activity-window{overflow:hidden}
+.activity-window:focus-visible{outline:2px solid #00897f;outline-offset:2px}
+.activity-track{--activity-gap:.352em;display:grid;gap:var(--activity-gap);position:relative}
+.activity-track > .activity-incoming{position:absolute;inset:calc(100% + var(--activity-gap)) 0 auto}
+.activity-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.6em;background:#f6f7f8;border-radius:var(--radius-inset);padding:.45em .6em;font-size:.88em}
+.activity-row.activity-muted{color:#4e5560}
+.activity-row.activity-soft{color:#666d79;background:#f9fafb}
+.activity-photo{width:2.15em;aspect-ratio:1;border-radius:50%;background:url("./project-portraits.jpg") var(--portrait-position)/200%}
+.activity-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.activity-time{white-space:nowrap;font-size:.79em}
+.activity-time b{color:#00897f;font-size:1.2em}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){
+ .security-mark{transition:transform 180ms ease-out}
+ .security-features > div:hover .security-mark{transform:translateY(-3px) scale(1.1)}
+}
+@media(max-width:820px){
+ .features{width:min(calc(100% - 2 * var(--page-gutter)),640px)}
+ .automation-row > .feature-visual{width:100%;justify-self:stretch}
+ .row,.reverse{grid-template-columns:minmax(0,1fr);gap:24px}
+ .reverse > .copy,.reverse > .feature-visual{grid-area:auto}
+ h2{margin-top:12px}
+ .copy .motion-copy{margin-block-start:15px}
+ .copy p{max-width:50ch;font-size:1rem}
+ .mock{font-size:.875rem}
+ .card{padding:12px}
+ .suggestion{grid-template-columns:auto minmax(0,1fr);font-size:.8125rem}
+ .apply{min-height:44px;padding-inline:.8em}
+ .login-preview input{min-height:44px;font-size:1rem}
+}
+@media(max-width:520px){
+ body{background:#fff}
+ .intro{margin:40px 0 56px}
+ .intro h2{margin:14px auto 0;font-size:clamp(18px,5.3vw,26px);letter-spacing:-.04em}
+ .row{gap:24px}
+ .row > .feature-visual{order:-1}
+ .row > .feature-visual .mock{font-size:clamp(.625rem,2.7vw,.8125rem)}
+ .copy h2{font-size:clamp(22px,7vw,32px)}
+ .copy .motion-copy{margin-block-start:16px}
+ .copy p{line-height:1.48}
+ .row .card{padding:7px}
+ .automation,.analytics,.security{gap:var(--detail-gap)}
+ .automation{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+ .automation .stack{gap:7px}
+ .suggestion{font-size:.8em;gap:.15em .6em}
+ .apply{min-height:24px;padding-inline:.55em}
+ .app-grid{gap:.45em;margin-top:0}
+ .task-stats{margin-top:1em}
+ .goal{grid-template-columns:auto minmax(0,1.15fr) auto minmax(28px,1fr)}
+ .project-avatars .avatar{width:min(9vw,calc((100% + 5.1em)/12))}
+ .columns{height:clamp(96px,30vw,148px)}
+ .ring{max-width:clamp(96px,31vw,148px)}
+ .protection-shield{max-width:clamp(76px,27vw,124px)}
+ .login-preview{gap:.6em}
+ .login-preview input{min-height:34px;font-size:1rem}
+ .login-preview input::placeholder{font-size:.625rem}
+ .activity-row{gap:.38em}
+ .activity-time{font-size:.76em}
+}
+@media(max-width:360px){
+ :root{--page-gutter:12px}
+ .security-features{gap:.2em;font-size:.72em}
+ .activity-row{grid-template-columns:auto minmax(0,1fr) auto auto}
+ .activity-time{white-space:normal}
+}
+:root{--hero-nav-top:clamp(22px,3vw,46px);--dashboard-full-width:90%;--dashboard-start-scale:.79}
+.site-header{position:absolute;z-index:10;inset:0 0 auto;padding-top:var(--hero-nav-top);color:#141d2e;pointer-events:none}
+.site-header .hero-nav{pointer-events:auto}
+.site-header.is-floating{position:fixed;padding-top:clamp(16px,2vw,30px);transform:translateY(calc(-100% - 12px))}
+.site-header.is-floating .hero-nav{border-color:#ffffff92}
+.site-header.is-floating:not(.is-nav-visible):not(:focus-within) .hero-nav{pointer-events:none}
+.site-header.is-floating:is(.is-nav-visible,:focus-within){transform:translateY(0)}
+@media(prefers-reduced-motion:no-preference){
+ .site-header.is-floating{transition:transform 240ms cubic-bezier(.2,.75,.3,1)}
+}
+:is(#features,#automation-title,#collab-title,#security-title,#integrated-apps,#pricing,#why-flowsync){scroll-margin-top:92px}
+.hero{
+ overflow:clip;
+ border-radius:0 0 clamp(16px,2vw,30px) clamp(16px,2vw,30px);
+ padding:calc(var(--hero-nav-top) + var(--hero-nav-height,64px)) 0 0;
+ color:#fff;
+ background:radial-gradient(ellipse 76% 48% at 50% 37%,#4c42df 0%,#39349d 56%,transparent 100%),linear-gradient(#25265f,#292863 42%,#191b39 86%);
+ text-align:center
+}
+.hero-nav{
+ width:min(calc(100% - 24px),max(288px,calc(var(--dashboard-full-width) * var(--dashboard-start-scale))));
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:.3rem .85rem;
+ margin:0 auto;
+ padding:clamp(17px,1.55vw,21px) clamp(15px,2.5vw,36px);
+ border:1px solid #ffffff85;
+ border-radius:999px;
+ background:linear-gradient(120deg,#ffffff80,#ffffff66);
+ box-shadow:inset 0 1px 0 #ffffff26,0 8px 28px #18193a24;
+ -webkit-backdrop-filter:blur(18px) saturate(110%);
+ backdrop-filter:blur(18px) saturate(110%)
+}
+.hero-nav a{color:inherit;text-decoration:none}
+.hero-brand{display:inline-flex;align-items:center;gap:.38em;font-size:clamp(14px,1.25vw,17px);font-weight:600;white-space:nowrap}
+.hero-brand-mark{position:relative;display:inline-block;width:1.16em;aspect-ratio:1;background:currentColor;border-radius:.08em}
+.hero-brand-mark:before,.hero-brand-mark:after{content:"";position:absolute;left:22%;right:22%;background:#fff}
+.hero-brand-mark:before{height:21%;top:24%;border-radius:.04em}
+.hero-brand-mark:after{height:48%;bottom:0;border-radius:100% .06em 0 0;clip-path:polygon(0 0,100% 0,100% 47%,45% 47%,33% 100%,0 100%)}
+.hero-nav-links,.hero-actions{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.45vw,25px)}
+.hero-nav-links{font-size:clamp(12px,1.1vw,15px);gap:clamp(10px,1.2vw,17px);white-space:nowrap}
+.hero-nav-links button,.hero-cta{font:inherit;color:inherit}
+.hero-nav-links button{padding:0;border:0;background:none;opacity:1}
+.hero-nav-links :is(a,button){display:inline-grid;place-items:center;font-weight:400}
+.hero-nav-links :is(a,button)::after{content:attr(data-label);grid-area:1/1;font-weight:650;visibility:hidden}
+.hero-nav-links span{grid-area:1/1;font-variation-settings:"wght" 400}
+.hero-nav-links :is(a,button):is(.is-hovered,:hover:not(:where(.tracks-pointer *)),:focus-visible) span{font-variation-settings:"wght" 650}
+@media(prefers-reduced-motion:no-preference){
+ .hero-nav-links span{transition:font-variation-settings 220ms ease}
+}
+.hero-nav a:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:3px}
+.hero-copy{width:min(calc(100% - 32px),1200px);margin:clamp(68px,7.4vw,132px) auto 0}
+.hero-title{font-size:clamp(34px,3.55vw,62px);font-weight:300;letter-spacing:-.042em;line-height:1.15;margin:0;text-wrap:balance}
+.hero-title strong{font-weight:600}
+.hero-copy p{margin:clamp(20px,2.45vw,42px) auto 0;max-width:47ch;font-size:clamp(14px,1.48vw,26px);font-weight:400;line-height:1.35;text-wrap:balance}
+.hero-actions{flex-wrap:wrap;margin:clamp(25px,2.45vw,43px) 0 0}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border-radius:999px;border:2px solid #fff;background:transparent;padding:clamp(11px,1.12vw,20px) clamp(16px,1.65vw,30px);font-size:clamp(14px,1.42vw,25px);font-weight:500;line-height:1.25;white-space:nowrap;opacity:1}
+.hero-cta-primary{background:#fff;color:#171e30}
+.hero-cta-arrow-slot{display:grid;place-items:center;width:.96em;height:1.15em;flex:none;overflow:hidden}
+.hero-cta-arrow{position:relative;display:block;width:.78em;height:1em}
+@media(any-hover:hover){
+ .hero-cta:is(.is-hovered,:hover:not(:where(.tracks-pointer *))){background:#ffffff1f;border-color:#f1edff}
+ .hero-cta-primary:is(.is-hovered,:hover:not(:where(.tracks-pointer *))){background:#eeeaff;border-color:#eeeaff;color:#29245a}
+}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){
+ .hero-cta{transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
+ .shoot-arrow:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .hero-cta-arrow,
+ .why-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .hero-cta-arrow{animation:hero-arrow-shoot 380ms both}
+}
+@keyframes hero-arrow-shoot{
+ 0%{transform:translateX(0);animation-timing-function:ease-in}
+ 44%{transform:translateX(140%);opacity:1}
+ 45%{transform:translateX(140%);opacity:0}
+ 46%{transform:translateX(-140%);opacity:0}
+ 47%{transform:translateX(-140%);opacity:1;animation-timing-function:ease-out}
+ 100%{transform:translateX(0)}
+}
+.hero-cta-arrow:before,.hero-cta-arrow:after{content:"";position:absolute;top:50%;border-radius:1px}
+.hero-cta-arrow:before{left:0;right:0;border-top:2px solid currentColor;transform:translateY(-50%)}
+.hero-cta-arrow:after{right:0;width:.48em;height:.48em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.hero-dashboard-stage{
+ width:var(--dashboard-full-width);
+ aspect-ratio:2604 / 1690;
+ margin:clamp(68px,10.65vw,184px) auto 0
+}
+.hero-dashboard{margin:0}
+.hero-dashboard img{display:block;width:100%;height:auto;border-radius:clamp(8px,.76vw,14px);box-shadow:0 20px 75px #0d103a66}
+@media(prefers-reduced-motion:no-preference){
+ .hero-dashboard-stage.has-scroll-zoom{
+  --dashboard-center:max(0px,calc((100svh - 90vw * 1690 / 2604) / 2));
+  height:184svh;
+  aspect-ratio:auto
+ }
+ .has-scroll-zoom .hero-dashboard{position:sticky;top:0;height:0}
+ .has-scroll-zoom .hero-dashboard img{
+  transform-origin:top center;
+  transform:translateY(calc(var(--dashboard-center) * var(--dashboard-zoom,0) + var(--dashboard-drift,0px)))
+   scale(calc(var(--dashboard-start-scale) + (1 - var(--dashboard-start-scale)) * var(--dashboard-zoom,0)))
+ }
+}
+@media(max-width:520px){
+ :root{--dashboard-start-scale:.9}
+ .hero-nav{flex-wrap:wrap}
+ .hero-nav-links{font-size:.75rem;gap:10px}
+ .hero-copy{margin-top:56px}
+ .hero-title{font-size:clamp(28px,8vw,38px)}
+ .hero-title br{display:none}
+ .hero-copy p{line-height:1.45}
+ .hero-dashboard-stage{margin-top:60px}
+}
+@media(max-width:520px) and (prefers-reduced-motion:no-preference){
+ .hero-dashboard-stage.has-scroll-zoom{height:160svh}
+}
+:root{--section-gap:clamp(104px,14vw,190px)}
+main > section:not(:first-child),.features .scroll-reveal + .scroll-reveal,.footer-reveal{margin-block-start:var(--section-gap)}
+.reveal-content{display:flow-root}
+@media(max-width:520px){
+ .features .feature-reveal + .feature-reveal{
+  margin-block-start:calc(var(--section-gap) / 2);
+  padding-block-start:calc(var(--section-gap) / 2);
+  border-top:1px solid #e0e3e6
+ }
+}
+.motion-mask{display:flow-root;min-width:0}
+.motion-copy{--motion-delay:110ms;--motion-direction:-1}
+.motion-visual{--motion-delay:190ms}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-reveal.is-slide-pending:not(:focus-within) > .reveal-content{clip-path:inset(0 0 100%)}
+ .scroll-reveal.is-sliding:not(:focus-within) .motion-mask{
+  animation:section-mask 580ms linear var(--motion-delay,0ms) backwards
+ }
+ .scroll-reveal.is-sliding:not(:focus-within) .motion-piece{
+  animation:section-slide 580ms cubic-bezier(.2,.7,.3,1) var(--motion-delay,0ms) backwards
+ }
+ .why-grid{transform:translateY(var(--why-parallax,0px))}
+}
+@keyframes section-mask{
+ from,to{clip-path:inset(0 -20px)}
+}
+@keyframes section-slide{
+ from{transform:translateY(calc(105% * var(--motion-direction,1)))}
+ to{transform:translateY(0)}
+}
+.why-section{width:min(calc(100% - 2 * var(--panel-gutter)),1440px);margin-inline:auto}
+.why-panel{padding:clamp(60px,12.2vw,158px) clamp(18px,3.7vw,48px);background:#111827;color:#f7f8fa;border-radius:var(--radius-panel)}
+.why-heading{text-align:center;margin-bottom:var(--heading-gap)}
+.why-heading .tag{background:#ffffff1a;color:inherit;font-size:.875rem;padding:6px 9px}
+.why-heading h2{margin:9px 0 0}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--card-gap)}
+.why-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(310px,28.7vw,370px);padding:clamp(19px,1.85vw,24px);border:1px solid #e5e7ed;border-radius:var(--radius-card);background:#f7f8fa;color:#141d2e}
+.why-icon{display:grid;place-items:center;width:58px;aspect-ratio:1;border-radius:6px;background:#dedbf5;color:#5142df}
+.why-icon svg{width:31px;height:31px}
+.why-card h3{font-size:clamp(20px,1.88vw,24px);font-weight:600;line-height:1.24;letter-spacing:-.025em;overflow-wrap:anywhere;margin:23px 0}
+.why-card p{font-size:.9375rem;line-height:1.4;color:#686b78;margin:0 0 24px}
+.why-arrow{display:grid;place-items:center;align-self:flex-end;width:36px;height:36px;margin-top:auto;border-radius:8px;background:#e0e1e3;color:#aeb0b3;text-decoration:none;font-size:1.3rem;line-height:1}
+.why-arrow::after{content:"";position:absolute;inset:0;border-radius:inherit}
+@media(any-hover:hover){
+ .why-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .why-arrow{background:#a49df0;color:#5142df}
+}
+.why-card:focus-within .why-arrow{background:#a49df0;color:#5142df}
+.why-card:active .why-arrow{background:#948bea;color:#4131cc}
+.why-arrow:focus-visible{outline:2px solid #5142df;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .why-arrow{transition:background-color 160ms ease,color 160ms ease}
+}
+@media(max-width:1060px){
+ .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why-card{min-height:290px}
+}
+@media(max-width:520px){
+ .why-panel{padding:56px 16px}
+ .why-grid{grid-template-columns:minmax(0,1fr)}
+ .why-card{min-height:0}
+ .why-card h3{margin:18px 0 12px}
+ .why-card h3 br{display:none}
+}
+.trusted-section{--trusted-background:#f6f7f8;text-align:center;background:var(--trusted-background)}
+.trusted-section .reveal-content{padding:clamp(27px,3vw,38px) 16px clamp(30px,3.3vw,44px)}
+.trusted-section .tag{margin:0;background:#dedbf5;color:#5142df;font-size:clamp(.75rem,1.18vw,.9375rem);font-weight:500;padding:5px 9px}
+.trusted-brands{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px clamp(17px,2.2vw,30px);list-style:none;margin:clamp(24px,3.2vw,42px) 0 0;padding:0}
+.trusted-brands li{display:flex;align-items:center;gap:.5em;color:#616264;font-size:clamp(.875rem,1.85vw,1.5rem);font-weight:600;white-space:nowrap}
+.trusted-brands .app-mark{display:block;flex:none;width:1.18em}
+.trusted-brands .app-google:before{background:var(--trusted-background)}
+.trusted-brands .app-adobe{background:#fa251c;border-radius:0;clip-path:polygon(0 4%,34% 4%,0 95%,0 4%,100% 4%,100% 95%,66% 4%,100% 4%)}
+.trusted-brands .app-adobe:before{content:none}
+.trusted-brands .trusted-adobe{position:relative}
+.trusted-adobe:after{content:"";position:absolute;left:.39em;top:.31em;width:.48em;height:.8em;background:#fa251c;clip-path:polygon(46% 0,100% 100%,67% 100%,54% 73%,0 73%)}
+.trusted-brands .app-spotify{display:grid;place-items:center;background:#16ce62;border-radius:50%;color:#fff}
+.app-spotify svg{width:79%;height:79%}
+.features-heading-reveal .intro{margin:0}
+.testimonials{width:min(74%,1050px);margin-inline:auto}
+.testimonials-heading{text-align:center}
+.testimonials .motion-heading{margin-bottom:var(--heading-gap)}
+.testimonials-heading .tag{background:#dedbf5;color:#5142df}
+.testimonials-heading h2{max-width:36ch;margin:10px auto 0;text-wrap:balance}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:var(--card-gap)}
+.testimonial{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(14px,1.85vw,24px);min-width:0;margin:0;padding:clamp(14px,1.42vw,20px);background:#eceeef;border-radius:var(--radius-card)}
+.testimonial blockquote{margin:0;font-size:clamp(.8125rem,1.18vw,1rem);line-height:1.42}
+.testimonial figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px}
+.testimonial-person{display:block;line-height:1.2;font-size:clamp(.8rem,1.18vw,1rem);font-weight:500}
+.testimonial-role{display:block;margin-top:3px;font-size:clamp(.64rem,.85vw,.76rem);line-height:1.3}
+.testimonial-photo{width:clamp(30px,3.25vw,44px);height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:6px}
+.testimonial-featured{padding:clamp(19px,1.85vw,27px);color:#fff}
+.testimonial-featured .testimonial-photo{width:clamp(36px,3.8vw,50px)}
+.testimonial-purple{background:#5142df}
+.testimonial-navy{background:#111827}
+.testimonial-featured .testimonial-role{color:#f2efff}
+@media(min-width:821px){
+ .testimonial-grid{grid-template-areas:"priya emma jordan" "priya raj daniel" "sofia maria daniel"}
+ .testimonial-priya{grid-area:priya}
+ .testimonial-emma{grid-area:emma}
+ .testimonial-jordan{grid-area:jordan}
+ .testimonial-raj{grid-area:raj}
+ .testimonial-daniel{grid-area:daniel}
+ .testimonial-sofia{grid-area:sofia}
+ .testimonial-maria{grid-area:maria}
+}
+@media(max-width:820px){
+ .testimonials{width:min(calc(100% - 2 * var(--page-gutter)),640px)}
+ .testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+ .testimonial-featured{grid-column:1/-1}
+ .testimonial blockquote{font-size:.9375rem}
+}
+@media(max-width:520px){
+ .testimonial-grid{grid-template-columns:minmax(0,1fr)}
+ .testimonial{padding:18px}
+ .testimonial-featured{padding:22px}
+}
+.pricing{width:min(85%,1160px);margin-inline:auto}
+.pricing-heading{text-align:center}
+.pricing .motion-heading{margin-bottom:var(--heading-gap)}
+.pricing-heading .tag{background:#dedbf5;color:#5142df}
+.pricing-heading h2{margin-top:10px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap)}
+.pricing-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(34px,4.4vw,58px) clamp(16px,1.8vw,25px) clamp(17px,1.8vw,25px);background:#f6f6f7;border:1px solid #e5e6eb;border-radius:var(--radius-panel)}
+.pricing-featured{border-color:#dcd6ff;box-shadow:0 0 8px #5142df38}
+.pricing-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pricing-card h3{font-size:clamp(.875rem,1.2vw,1rem);font-weight:500;color:#656977;margin:0}
+.plan-bolts{display:flex;gap:6px;flex:none}
+.plan-bolts i{display:block;width:.9rem;height:1.15rem;background:#5142df;clip-path:polygon(60% 0,6% 55%,46% 55%,39% 100%,94% 43%,55% 43%)}
+.pricing-badge{position:absolute;top:12px;right:clamp(16px,1.8vw,25px);border-radius:99px;padding:4px 8px;background:#5142df;color:#fff;font-size:.65rem}
+.plan-price{font-size:clamp(1.16rem,2vw,1.65rem);font-weight:600;line-height:1.25;margin:.45em 0 clamp(20px,2.4vw,34px)}
+.plan-price small{font-size:.62em;font-weight:600}
+.plan-description,.pricing-card ul{font-size:clamp(.77rem,1.04vw,.92rem);line-height:1.48}
+.plan-description{color:#626675;margin:0 0 12px}
+.pricing-card ul{margin:0 0 clamp(18px,2.3vw,30px);padding-left:1.15em}
+.plan-cta,.footer-cta{font:inherit;font-weight:500;color:#fff;border:0;border-radius:999px;background:#111827;opacity:1}
+.plan-cta{align-self:flex-end;margin-top:auto;padding:7px 12px;font-size:.85rem}
+.pricing-featured .plan-cta,.footer-cta{background:#5142df}
+@media(any-hover:hover){
+ .pricing-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))){background:#5142df;border-color:#5142df;color:#fff}
+ .pricing-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) :is(h3,.plan-description){color:#f3f1ff}
+ .pricing-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .plan-bolts i{background:#ded9ff}
+ .pricing-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .pricing-badge{background:#3426bd}
+ .pricing-grid .pricing-card:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) .plan-cta{background:#fff;color:#4333cb}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pricing-card,.pricing-card :is(h3,.plan-description){transition:background-color 230ms ease,border-color 230ms ease,color 230ms ease}
+ .pricing-card :is(.plan-cta,.plan-bolts i,.pricing-badge){transition:background-color 180ms ease,color 180ms ease}
+}
+.footer-reveal{margin-block-start:clamp(52px,7.5vw,100px)}
+.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:var(--card-gap);width:min(calc(100% - 2 * clamp(10px,1.5vw,22px)),1320px);min-block-size:clamp(246px,22vw,320px);margin:0 auto clamp(18px,2.6vw,34px)}
+.footer-brand-card,.footer-main-card{border-radius:var(--radius-panel);padding:clamp(28px,3.5vw,48px) clamp(20px,4.15vw,57px)}
+.footer-brand-card{display:flex;flex-direction:column;justify-content:space-between;gap:48px;background:#111827;color:#fff}
+.footer-brand,.footer-links a{color:inherit;text-decoration:none}
+.footer-brand .hero-brand-mark{background:#fff}
+.footer-brand .hero-brand-mark:before,.footer-brand .hero-brand-mark:after{background:#111827}
+.footer-brand-card p{margin:0;color:#f0f2f6;font-size:clamp(.68rem,.98vw,.85rem)}
+.footer-main-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 20px;align-items:start;background:#fff;border:1px solid #e5e7ed;box-shadow:0 1px 4px #141d2e12}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.footer-links h2{margin:0 0 15px;font-size:.81rem;font-weight:500;letter-spacing:0;text-transform:uppercase;color:#626675}
+.footer-links ul{list-style:none;margin:0;padding:0;font-size:.85rem}
+.footer-links li+li{margin-top:5px}
+.footer-links button{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;opacity:1}
+.footer-links :is(a,button){display:inline-grid;align-items:center;font-weight:400}
+.footer-links :is(a,button)::after{content:attr(data-label);grid-area:1/1;font-weight:650;visibility:hidden}
+.footer-links :is(a,button) span{grid-area:1/1;font-variation-settings:"wght" 400}
+.footer-links li:is(.is-hovered,:hover:not(:where(.tracks-pointer *)),:focus-within) :is(a,button) span{font-variation-settings:"wght" 650}
+@media(prefers-reduced-motion:no-preference){
+ .footer-links :is(a,button) span{transition:font-variation-settings 220ms ease}
+}
+.footer-socials{display:flex;justify-content:flex-end;gap:7px}
+.footer-social{display:block;border-radius:50%}
+.footer-socials button{position:relative;display:grid;place-items:center;width:34px;aspect-ratio:1;padding:0;border:0;border-radius:50%;overflow:hidden;background:#111827;color:#fff;font:inherit;opacity:1}
+.footer-socials button:disabled{pointer-events:none}
+.footer-socials button::before{content:"";position:absolute;inset:0;background:#5142df;clip-path:circle(0 at var(--entry-x,50%) var(--entry-y,50%))}
+.footer-socials button > *{position:relative}
+@media(any-hover:hover){
+ .footer-social:is(.is-hovered,:hover:not(:where(.tracks-pointer *))) button::before{clip-path:circle(145% at var(--entry-x,50%) var(--entry-y,50%))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .footer-socials button::before{transition:clip-path 280ms cubic-bezier(.2,.7,.3,1)}
+}
+.footer-linkedin{padding:0 .13em;background:#fff;color:#111827;border-radius:2px;font:700 .75em Arial,sans-serif;line-height:1.05}
+.footer-youtube{display:grid;place-items:center;width:14px;height:10px;background:#fff;border-radius:3px}
+.footer-youtube:after{content:"";width:5px;height:5px;background:#111827;clip-path:polygon(0 0,100% 50%,0 100%)}
+.footer-copyright{align-self:end;color:#626675;font-size:clamp(.68rem,.98vw,.8rem)}
+.footer-cta{justify-self:end;align-self:end;display:inline-flex;align-items:center;gap:.6em;padding:10px 15px;white-space:nowrap;font-size:.9rem}
+@media(any-hover:hover){
+ .footer-cta:is(.is-hovered,:hover:not(:where(.tracks-pointer *))){background:#6555eb;color:#fff}
+}
+@media(max-width:820px){
+ .pricing{width:min(calc(100% - 2 * var(--page-gutter)),680px)}
+ .footer-brand-card,.footer-main-card{padding:28px 22px}
+}
+@media(max-width:650px){
+ .pricing{width:min(calc(100% - 2 * var(--page-gutter)),440px)}
+ .pricing-grid,.site-footer{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+ .footer-main-card{grid-template-columns:minmax(0,1fr)}
+ .footer-socials,.footer-cta{justify-content:flex-start;justify-self:start}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="hero-nav" aria-label="Main navigation">
+    <a class="hero-brand" href="#top"><span class="hero-brand-mark" aria-hidden="true"></span>FlowSync</a>
+    <div class="hero-nav-links">
+      <a href="#features" data-label="Features"><span>Features</span></a>
+      <a href="#pricing" data-label="Pricing"><span>Pricing</span></a>
+      <button type="button" disabled data-label="Sign Up"><span>Sign Up</span></button>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title">Manage Projects <strong>Faster</strong><br> <strong>with AI–Powered</strong> Collaboration</h1>
+      <p>Bring your teams, tasks, files, and workflows together in one intelligent workspace</p>
+      <div class="hero-actions">
+        <button class="hero-cta hero-cta-primary shoot-arrow" type="button" disabled>Start Free Trial <span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></button>
+        <button class="hero-cta" type="button" disabled>Book a Demo</button>
+      </div>
+    </div>
+    <div class="hero-dashboard-stage">
+      <figure class="hero-dashboard">
+        <img src="./flow-dashboard.png" width="2604" height="1690" alt="FlowSync Projects dashboard showing six projects with progress, assignees, deadlines, and status">
+      </figure>
+    </div>
+  </section>
+  <section class="trusted-section scroll-reveal" data-reveal="after-hero" aria-labelledby="trusted-title">
+    <div class="reveal-content">
+      <div class="motion-mask">
+        <h2 class="tag motion-piece" id="trusted-title">TRUSTED BY</h2>
+      </div>
+      <div class="motion-mask motion-visual">
+        <ul class="trusted-brands motion-piece">
+          <li><span class="app-mark app-google" aria-hidden="true"></span>Google</li>
+          <li><span class="app-mark microsoft" aria-hidden="true"></span>Microsoft</li>
+          <li><span class="app-mark app-spotify" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 8c5.2-1.55 11.55-1.1 16 1.6" stroke-width="2.4"/><path d="M5 12.2c4.5-1.15 9.7-.7 13.7 1.55" stroke-width="2"/><path d="M6.2 16.3c3.55-.78 7.4-.49 10.8 1.23" stroke-width="1.7"/></svg></span>Spotify</li>
+          <li><span class="trusted-adobe" aria-hidden="true"><span class="app-mark app-adobe"></span></span>Adobe</li>
+          <li><span class="app-mark app-slack" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Slack</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="reveal-content">
+      <div class="features-heading-reveal scroll-reveal">
+        <header class="intro reveal-content motion-mask">
+          <div class="motion-piece">
+            <span class="tag">FEATURES</span>
+            <h2 id="features-title">Everything your team<br> needs, in one workspace</h2>
+          </div>
+        </header>
+      </div>
+      <div class="feature-reveal scroll-reveal">
+        <div class="reveal-content">
+          <section class="row automation-row" aria-labelledby="automation-title">
+            <div class="copy">
+              <div class="motion-mask">
+                <div class="motion-piece">
+                  <span class="tag">SMART TASK AUTOMATION</span>
+                  <h2 id="automation-title">Less admin, more action</h2>
+                </div>
+              </div>
+              <div class="motion-mask motion-copy">
+                <p class="motion-piece">Automate repetitive tasks, approvals, and reminders so your team spends less time on admin work and more time on projects that actually move the needle.</p>
+              </div>
+            </div>
+            <div class="motion-mask feature-visual motion-visual">
+              <div class="mock automation motion-piece">
+                <div class="card suggestions">
+                  <h3>AI Suggestions</h3>
+                  <div class="suggestion"><b class="symbol" aria-hidden="true">▤</b><span>When status changes to Review required, then add comment and mention Mary L</span><button class="apply" type="button">Apply</button></div>
+                  <div class="suggestion"><b class="symbol" aria-hidden="true">◕</b><span>When sprint ends, then generate weekly progress report</span><button class="apply" type="button">Apply</button></div>
+                  <div class="suggestion"><b class="symbol" aria-hidden="true">▦</b><span>When invoice is approved, then trigger payment workflow</span><button class="apply" type="button">Apply</button></div>
+                </div>
+                <div class="visually-hidden" role="status" id="suggestion-status"></div>
+                <div class="stack">
+                  <div class="card integrated-apps" id="integrated-apps">
+                    <h3>Integrated Apps</h3>
+                    <div class="app-grid" role="img" aria-label="Google, Microsoft, Adobe, and Slack">
+                      <span class="app-tile"><b class="app-mark app-google"></b></span>
+                      <span class="app-tile"><b class="app-mark microsoft"></b></span>
+                      <span class="app-tile"><b class="app-mark app-adobe"></b></span>
+                      <span class="app-tile"><b class="app-mark app-slack"><i></i><i></i><i></i><i></i></b></span>
+                    </div>
+                  </div>
+                  <div class="card completed-tasks">
+                    <h3 class="task-title"><b class="symbol" aria-hidden="true">✓</b><span class="task-heading">Tasks Completed</span></h3>
+                    <dl class="task-stats"><dt>Today</dt><dd>34</dd><dt>This Week</dt><dd>450</dd><dt>This Month</dt><dd>1,280</dd></dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="feature-reveal scroll-reveal">
+        <div class="reveal-content">
+          <section class="row reverse collaboration-row" aria-labelledby="collab-title">
+            <div class="copy">
+              <div class="motion-mask">
+                <div class="motion-piece">
+                  <span class="tag">REAL-TIME COLLABORATION</span>
+                  <h2 id="collab-title">Work together, live</h2>
+                </div>
+              </div>
+              <div class="motion-mask motion-copy">
+                <p class="motion-piece">Chat, share files, and co-edit tasks together in real time, with every update instantly visible across your team, no matter where everyone's working from.</p>
+              </div>
+            </div>
+            <div class="motion-mask feature-visual motion-visual">
+              <div class="mock stack motion-piece">
+                <div class="card team-goals">
+                  <h3>Team Goals</h3>
+                  <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#9d3540">ML</span><span class="avatar" style="--avatar:#626393">AL</span></div><span class="goal-text">Become PCI-QSA certified in compliance</span><span class="percent" aria-hidden="true">72%</span><span class="track" role="progressbar" aria-label="Become PCI-QSA certified in compliance" aria-valuenow="72"><i style="width:72%"></i></span></div>
+                  <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#805856">SK</span><span class="avatar">JS</span></div><span class="goal-text">Draft mgmt accounts by workstream</span><span class="percent" aria-hidden="true">50%</span><span class="track" role="progressbar" aria-label="Draft mgmt accounts by workstream" aria-valuenow="50"><i style="width:50%"></i></span></div>
+                  <div class="goal"><div class="avatars" aria-hidden="true"><span class="avatar" style="--avatar:#806866">PD</span><span class="avatar" style="--avatar:#496a8f">DB</span></div><span class="goal-text">Complete my credited ISO training</span><span class="percent" aria-hidden="true">30%</span><span class="track" role="progressbar" aria-label="Complete my credited ISO training" aria-valuenow="30"><i style="width:30%"></i></span></div>
+                </div>
+                <div class="card project-team">
+                  <h3>Working on Project</h3>
+                  <div class="avatars project-avatars" role="img" aria-label="Twelve project team members">
+                    <span class="avatar" style="--avatar:#5b5a63"><span class="avatar-face portrait" style="--portrait-position:0 0" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#ed970e"><span class="avatar-face">ID</span></span><span class="avatar" style="--avatar:#626393"><span class="avatar-face portrait" style="--portrait-position:100% 0" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#805856"><span class="avatar-face">SK</span></span><span class="avatar" style="--avatar:#6d7369"><span class="avatar-face portrait" style="--portrait-position:0 100%" aria-hidden="true"></span></span><span class="avatar"><span class="avatar-face">JS</span></span><span class="avatar" style="--avatar:#9d3540"><span class="avatar-face">ML</span></span><span class="avatar" style="--avatar:#806866"><span class="avatar-face">PD</span></span><span class="avatar" style="--avatar:#496a8f"><span class="avatar-face portrait" style="--portrait-position:100% 100%" aria-hidden="true"></span></span><span class="avatar" style="--avatar:#078e83"><span class="avatar-face">AK</span></span><span class="avatar"><span class="avatar-face">JS</span></span><span class="avatar" style="--avatar:#ed970e"><span class="avatar-face">ID</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="feature-reveal scroll-reveal">
+        <div class="reveal-content">
+          <section class="row detail-row" aria-labelledby="analytics-title">
+            <div class="copy">
+              <div class="motion-mask">
+                <div class="motion-piece">
+                  <span class="tag">PROJECT ANALYTICS</span>
+                  <h2 id="analytics-title">Data-driven decision making</h2>
+                </div>
+              </div>
+              <div class="motion-mask motion-copy">
+                <p class="motion-piece">Track progress, spot bottlenecks early, and make faster, smarter decisions with clear visual dashboards that turn raw project data into actionable insights.</p>
+              </div>
+            </div>
+            <div class="motion-mask feature-visual motion-visual">
+              <div class="mock analytics motion-piece">
+                <div class="card">
+                  <h3>Manager review assessment score</h3>
+                  <div class="columns" role="img" aria-label="Five scores: zero, 7.19, 21.18, 5.18, and 6.9">
+                    <div class="column" style="--height:0%"><span>0%</span><i></i></div>
+                    <div class="column" style="--height:38%"><span>7,19</span><i></i></div>
+                    <div class="column" style="--height:71%"><span>21,18</span><i></i></div>
+                    <div class="column" style="--height:13%"><span>5,18</span><i></i></div>
+                    <div class="column" style="--height:27%"><span>6,9</span><i></i></div>
+                  </div>
+                </div>
+                <div class="card"><h3>Participation</h3><div class="ring" role="img" aria-label="90% participation"><span>90%</span></div></div>
+                <div class="card distribution">
+                  <h3>Assessment score distribution</h3><small>SELF REFLECTION</small>
+                  <div class="score" role="img" aria-label="Self reflection score: 3.12"><span class="score-fill" style="--width:79%" aria-hidden="true"><span class="score-segment"></span><span class="score-segment"></span><span class="score-segment"></span><span class="score-segment"></span></span><span>3,12</span></div>
+                  <div class="score" role="img" aria-label="Self reflection score: 3"><span class="score-fill" style="--width:59%" aria-hidden="true"><span class="score-segment"></span><span class="score-segment"></span><span class="score-segment"></span></span><span>3</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="feature-reveal scroll-reveal">
+        <div class="reveal-content">
+          <section class="row reverse detail-row security-row" aria-labelledby="security-title">
+            <div class="copy">
+              <div class="motion-mask">
+                <div class="motion-piece">
+                  <span class="tag">ENTERPRISE SECURITY</span>
+                  <h2 id="security-title">Protection built right in</h2>
+                </div>
+              </div>
+              <div class="motion-mask motion-copy">
+                <p class="motion-piece">Protect every project with end-to-end encryption, role-based access controls, and compliance standards your IT team can trust, without slowing your workflow down.</p>
+              </div>
+            </div>
+            <div class="motion-mask feature-visual motion-visual">
+              <div class="mock security motion-piece">
+                <div class="stack security-stack">
+                  <div class="card security-features-card">
+                    <h3>Safety &amp; Security Features</h3>
+                    <div class="security-features">
+                      <div><b class="security-mark mark-lock" aria-hidden="true">•••</b>AES-256<br>Encryption</div>
+                      <div><b class="security-mark mark-shield" aria-hidden="true">✓</b>SOC 2<br>Type II</div>
+                      <div><b class="security-mark mark-sso" aria-hidden="true">═</b>SSO<br>Enabled</div>
+                      <div><b class="security-mark mark-id" aria-hidden="true">● ≡</b>Role-Based<br>Access</div>
+                    </div>
+                  </div>
+                  <div class="card security-login-card">
+                    <h3>Log in Securely</h3>
+                    <form class="login-preview" aria-label="Example login" autocomplete="off">
+                      <label>Username<input type="text" placeholder="Enter username" autocapitalize="none" spellcheck="false"></label>
+                      <label>Password<input type="password" placeholder="Enter password" autocomplete="new-password"></label>
+                      <button type="submit" hidden>Reset example login</button>
+                    </form>
+                  </div>
+                </div>
+                <div class="card protection">
+                  <h3>Protection</h3>
+                  <div class="protection-shield" aria-hidden="true"></div>
+                </div>
+                <div class="card activity">
+                  <h3>Last Active and Working Hours</h3>
+                  <div class="activity-window" tabindex="0" role="group" aria-label="Activity entries. Focus to pause.">
+                    <div class="activity-track">
+                      <div class="activity-row">
+                        <span class="activity-photo" style="--portrait-position:100% 0" aria-hidden="true"></span>
+                        <span class="activity-name">R Whitefield, Marketing Head</span>
+                        <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+                        <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+                      </div>
+                      <div class="activity-row activity-muted">
+                        <span class="activity-photo" style="--portrait-position:0 0" aria-hidden="true"></span>
+                        <span class="activity-name">Emma Winter, Finance Head</span>
+                        <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+                        <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+                      </div>
+                      <div class="activity-row activity-soft">
+                        <span class="activity-photo" style="--portrait-position:0 100%" aria-hidden="true"></span>
+                        <span class="activity-name">Complete my credited ISO…</span>
+                        <span class="activity-time"><b aria-hidden="true">◷</b> Log in: 9:23 AM</span>
+                        <span class="activity-time"><b aria-hidden="true">↪</b> Log out: 7:23 PM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="why-section" id="why-flowsync" aria-labelledby="why-title">
+    <div class="why-panel reveal-content">
+      <header class="why-heading">
+        <span class="tag">WHY FLOWSYNC</span>
+        <h2 id="why-title">Built for teams who move fast</h2>
+      </header>
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><path d="M5 8h7m4 0h3M5 16h3m4 0h7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="8" r="2" stroke="#fff" stroke-width="1.3"/><circle cx="10" cy="16" r="2" stroke="#fff" stroke-width="1.3"/></svg></span>
+          <h3>Easy to<br> Use</h3>
+          <p>Get your team up and running in minutes with a clean, intuitive interface.</p>
+          <a class="why-arrow" href="#collab-title" aria-label="Explore real-time collaboration"><span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></a>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".5" fill="currentColor"/><path d="M9 2v4m3-4v4m3-4v4M9 18v4m3-4v4m3-4v4M2 9h4m-4 3h4m-4 3h4m12-6h4m-4 3h4m-4 3h4"/></svg></span>
+          <h3>AI<br> Recommendations</h3>
+          <p>Smart AI suggestions for task priorities, deadlines, and assignments automatically, in real time.</p>
+          <a class="why-arrow" href="#automation-title" aria-label="Explore AI suggestions"><span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></a>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 21 5v6c0 5.2-3.3 9.1-9 11-5.7-1.9-9-5.8-9-11V5l9-3Z" fill="currentColor"/><path d="m9 12 2 2 4-4" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Enterprise<br> Security</h3>
+          <p>Bank-grade encryption and role-based access keep your team's data safe at every level.</p>
+          <a class="why-arrow" href="#security-title" aria-label="Explore enterprise security"><span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></a>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-4 9 4-9 4-9-4Z" fill="currentColor"/><path d="m3 12 9 4 9-4m-18 4 9 4 9-4"/></svg></span>
+          <h3>Unlimited<br> Integrations</h3>
+          <p>Connect Slack, Drive, GitHub, and 100+ tools your team already uses every day.</p>
+          <a class="why-arrow" href="#integrated-apps" aria-label="Explore integrated apps"><span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials scroll-reveal" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="reveal-content">
+      <div class="motion-mask motion-heading">
+        <header class="testimonials-heading motion-piece">
+          <span class="tag">TESTIMONIALS</span>
+          <h2 id="testimonials-title">Agencies and consultancies love FlowSync. Over 10,000 businesses rely on FlowSync to streamline their operations.</h2>
+        </header>
+      </div>
+      <div class="motion-mask motion-visual">
+        <div class="testimonial-grid motion-piece">
+          <figure class="testimonial testimonial-priya testimonial-featured testimonial-purple">
+            <blockquote>&ldquo;Before FlowSync, our team was juggling five different tools just to stay on the same page. Now everything lives in one place — tasks, files, conversations. It’s cut our project turnaround time by nearly a third.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Priya Nair</strong><span class="testimonial-role">Head of Operations, Verlane Studios</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/priya.png" width="39" height="39" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-emma">
+            <blockquote>&ldquo;Real-time collaboration finally feels real. No more version chaos.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Emma Whitfield</strong><span class="testimonial-role">Product Manager, Lumen Digital</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/emma.png" width="31" height="31" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-jordan">
+            <blockquote>&ldquo;Switched our whole team over in a day. Zero regrets.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Jordan Lee</strong><span class="testimonial-role">Founder, Basecamp Studio</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/jordan.png" width="31" height="31" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-raj">
+            <blockquote>&ldquo;Our analytics dashboard alone was worth the switch.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Raj Malhotra</strong><span class="testimonial-role">COO, Northfield Ventures</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/raj.png" width="31" height="31" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-daniel testimonial-featured testimonial-navy">
+            <blockquote>&ldquo;The AI recommendations genuinely changed how we plan sprints. It’s like having a project manager who never sleeps, constantly flagging risks before they become problems. Our team ships faster and stresses less.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Daniel Cho</strong><span class="testimonial-role">VP of Engineering, Northgate Labs</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/daniel.png" width="38" height="38" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-sofia">
+            <blockquote>&ldquo;Security team approved it in a day. That never happens.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Sofia Bianchi</strong><span class="testimonial-role">IT Director, Cresthaven Group</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/sofia.png" width="30" height="30" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+          <figure class="testimonial testimonial-maria">
+            <blockquote>&ldquo;FlowSync just gets out of the way and lets us work. Simple as that.&rdquo;</blockquote>
+            <figcaption>
+              <div><strong class="testimonial-person">Maria Torres</strong><span class="testimonial-role">Design Lead, Ambient Co.</span></div>
+              <img class="testimonial-photo" src="./testimonial-portraits/maria.png" width="31" height="31" alt="" loading="lazy">
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pricing scroll-reveal" id="pricing" aria-labelledby="pricing-title">
+    <div class="reveal-content">
+      <div class="motion-mask motion-heading">
+        <header class="pricing-heading motion-piece">
+          <span class="tag">PRICING</span>
+          <h2 id="pricing-title">Scale Smarter with AI</h2>
+        </header>
+      </div>
+      <div class="motion-mask motion-visual">
+        <div class="pricing-grid motion-piece">
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <h3>Starter</h3>
+              <span class="plan-bolts" aria-hidden="true"><i></i></span>
+            </div>
+            <p class="plan-price">$19<small>/month</small></p>
+            <p class="plan-description">Everything you need to organize projects and boost productivity with AI.</p>
+            <ul>
+              <li>Up to 5 team members</li>
+              <li>Unlimited projects</li>
+              <li>AI task planning</li>
+              <li>Email support</li>
+            </ul>
+            <button class="plan-cta" type="button" disabled>Start Trial</button>
+          </article>
+          <article class="pricing-card pricing-featured">
+            <span class="pricing-badge">Most Popular</span>
+            <div class="pricing-card-top">
+              <h3>Professional</h3>
+              <span class="plan-bolts" aria-hidden="true"><i></i><i></i></span>
+            </div>
+            <p class="plan-price">$49<small>/month</small></p>
+            <p class="plan-description">Advanced AI tools for growing teams that need smarter collaboration.</p>
+            <ul>
+              <li>Unlimited team members</li>
+              <li>AI insights &amp; automation</li>
+              <li>Advanced reporting</li>
+              <li>Priority support</li>
+            </ul>
+            <button class="plan-cta" type="button" disabled>Start Trial</button>
+          </article>
+          <article class="pricing-card">
+            <div class="pricing-card-top">
+              <h3>Enterprise</h3>
+              <span class="plan-bolts" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <p class="plan-price">Contact Sales</p>
+            <p class="plan-description">Custom solutions for organizations with advanced security and scale.</p>
+            <ul>
+              <li>Custom AI workflows</li>
+              <li>Enterprise security</li>
+              <li>Dedicated success manager</li>
+              <li>Premium support</li>
+            </ul>
+            <button class="plan-cta" type="button" disabled>Contact Sales</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="footer-reveal">
+  <footer class="site-footer" aria-label="FlowSync footer">
+    <div class="footer-brand-card">
+      <a class="hero-brand footer-brand" href="#top"><span class="hero-brand-mark" aria-hidden="true"></span>FlowSync</a>
+      <p>AI Powered Management Solutions</p>
+    </div>
+    <div class="footer-main-card">
+      <nav class="footer-links" aria-label="Footer links">
+        <div>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="#features" data-label="Features"><span>Features</span></a></li>
+            <li><a href="#why-flowsync" data-label="Why FlowSync"><span>Why FlowSync</span></a></li>
+            <li><a href="#pricing" data-label="Pricing"><span>Pricing</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><button type="button" disabled data-label="Contact Us"><span>Contact Us</span></button></li>
+            <li><button type="button" disabled data-label="Privacy Policy"><span>Privacy Policy</span></button></li>
+            <li><button type="button" disabled data-label="About Us"><span>About Us</span></button></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-socials" aria-label="Social media">
+        <span class="footer-social"><button type="button" disabled aria-label="LinkedIn"><b class="footer-linkedin" aria-hidden="true">in</b></button></span>
+        <span class="footer-social"><button type="button" disabled aria-label="YouTube"><span class="footer-youtube" aria-hidden="true"></span></button></span>
+        <span class="footer-social"><button type="button" disabled aria-label="X"><span aria-hidden="true">𝕏</span></button></span>
+      </div>
+      <small class="footer-copyright">© 2026 FLOWSYNC PVT LTD. All rights reserved.</small>
+      <button class="hero-cta footer-cta shoot-arrow" type="button" disabled>Get Started Free <span class="hero-cta-arrow-slot" aria-hidden="true"><span class="hero-cta-arrow"></span></span></button>
+    </div>
+  </footer>
+</div>
+<script>
+  const suggestions = document.querySelector('.suggestions')
+  const suggestionStatus = document.querySelector('#suggestion-status')
+  const replacementSuggestions = [
+    'When a task is overdue, then remind its assignee',
+    'When a brief is ready, then notify the project channel',
+    'When a milestone is complete, then send a summary to the team',
+    'When a request is approved, then create a follow-up task',
+    ...Array.from(suggestions.querySelectorAll('.suggestion > span'), (text) => text.textContent),
+  ]
+  let nextSuggestion = 0
+
+  suggestions.addEventListener('click', async (event) => {
+    const button = event.target.closest('.apply')
+    if (!button || button.hasAttribute('aria-disabled')) return
+
+    const suggestion = button.closest('.suggestion')
+    const description = suggestion.querySelector('span')
+    const replacement = replacementSuggestions[nextSuggestion]
+    nextSuggestion = (nextSuggestion + 1) % replacementSuggestions.length
+
+    button.setAttribute('aria-disabled', 'true')
+    suggestion.classList.add('is-exiting')
+    await Promise.allSettled(suggestion.getAnimations().map((animation) => animation.finished))
+
+    description.textContent = replacement
+    suggestion.classList.replace('is-exiting', 'is-entering')
+    suggestionStatus.textContent = 'Suggestion applied. New suggestion: ' + replacement
+
+    await Promise.allSettled(suggestion.getAnimations().map((animation) => animation.finished))
+    suggestion.classList.remove('is-entering')
+    button.removeAttribute('aria-disabled')
+  })
+
+  const goalRows = document.querySelectorAll('.goal')
+  const goalMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  for (const goal of goalRows) {
+    const percent = goal.querySelector('.percent')
+    const track = goal.querySelector('.track')
+    const target = Number(track.getAttribute('aria-valuenow'))
+    let frame
+
+    function updateProgress(progress) {
+      percent.textContent = Math.round(target * progress) + '%'
+      track.style.setProperty('--goal-fill', progress)
+    }
+
+    function animateProgress() {
+      if (goalMotion.matches) return
+      cancelAnimationFrame(frame)
+      updateProgress(0)
+      const start = performance.now()
+      const duration = 700
+
+      function tick(now) {
+        const elapsed = goalMotion.matches ? 1 : Math.min((now - start) / duration, 1)
+        updateProgress(1 - (1 - elapsed) ** 3)
+        if (elapsed < 1) frame = requestAnimationFrame(tick)
+      }
+
+      frame = requestAnimationFrame(tick)
+    }
+
+    goal.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') animateProgress()
+    })
+  }
+
+  for (const chart of document.querySelectorAll('.analytics .column, .analytics .ring')) {
+    const label = chart.querySelector('span')
+    const finalLabel = label.textContent
+    const target = Number.parseFloat(finalLabel.replace(',', '.'))
+    const precision = finalLabel.split(',')[1]?.length ?? 0
+    const suffix = finalLabel.endsWith('%') ? '%' : ''
+    let frame
+
+    function updateChart(progress) {
+      chart.style.setProperty('--chart-progress', progress)
+      label.textContent = progress === 1
+        ? finalLabel
+        : (target * progress).toFixed(precision).replace('.', ',') + suffix
+    }
+
+    function animateChart() {
+      if (goalMotion.matches) return
+      cancelAnimationFrame(frame)
+      updateChart(0)
+      const start = performance.now()
+      const duration = 1200
+
+      function tick(now) {
+        const elapsed = goalMotion.matches ? 1 : Math.min((now - start) / duration, 1)
+        updateChart(1 - (1 - elapsed) ** 3)
+        if (elapsed < 1) frame = requestAnimationFrame(tick)
+      }
+
+      frame = requestAnimationFrame(tick)
+    }
+
+    chart.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') animateChart()
+    })
+  }
+
+  const loginPreview = document.querySelector('.login-preview')
+  loginPreview.addEventListener('submit', (event) => {
+    event.preventDefault()
+    loginPreview.reset()
+  })
+
+  const dashboardStage = document.querySelector('.hero-dashboard-stage')
+  const scrollHero = dashboardStage.closest('.hero')
+  const whySection = document.querySelector('.why-section')
+  const whyGrid = whySection.querySelector('.why-grid')
+  const revealSections = [...document.querySelectorAll('.scroll-reveal')]
+  const pendingReveals = new Set(revealSections)
+  let scrollFrame = null
+  let previousZoom
+  let previousDrift
+  let previousWhyOffset
+
+  function updateScrollEffects() {
+    scrollFrame = null
+    const viewportHeight = window.innerHeight
+    const top = dashboardStage.getBoundingClientRect().top
+    const heroBottom = scrollHero.getBoundingClientRect().bottom / viewportHeight
+    const progress = Math.max(0, Math.min(1, (0.98 - top / viewportHeight) / 1.44))
+    const zoom = (progress * progress * (3 - 2 * progress)).toFixed(4)
+    const drift = (Math.min(0, top + viewportHeight * 0.46) * 0.12).toFixed(2)
+    if (zoom !== previousZoom) {
+      dashboardStage.style.setProperty('--dashboard-zoom', zoom)
+      previousZoom = zoom
+    }
+    if (drift !== previousDrift) {
+      dashboardStage.style.setProperty('--dashboard-drift', drift + 'px')
+      previousDrift = drift
+    }
+
+    const whyBounds = whySection.getBoundingClientRect()
+    const whyCenter = (whyBounds.top + whyBounds.bottom) / 2
+    const whyProgress = Math.max(-1, Math.min(1, (viewportHeight / 2 - whyCenter) / viewportHeight))
+    const whyOffset = (whyProgress * 16).toFixed(1) + 'px'
+    if (whyOffset !== previousWhyOffset) {
+      whyGrid.style.setProperty('--why-parallax', whyOffset)
+      previousWhyOffset = whyOffset
+    }
+
+    const atPageEnd = window.scrollY + viewportHeight >= document.documentElement.scrollHeight - 2
+    for (const section of pendingReveals) {
+      const {top, bottom} = section.getBoundingClientRect()
+      const alreadyPassed = bottom <= 0
+      const visibleAtEnd = atPageEnd && top < viewportHeight && bottom > 0
+      const heroGateOpen = section.dataset.reveal !== 'after-hero' || heroBottom <= 0.2
+      const reachedMidpoint = top <= viewportHeight / 2 && heroGateOpen
+      if (!alreadyPassed && !visibleAtEnd && !reachedMidpoint) continue
+
+      pendingReveals.delete(section)
+      section.classList.remove('is-slide-pending')
+      if (!alreadyPassed) section.classList.add('is-sliding')
+    }
+  }
+
+  function scheduleScrollEffects() {
+    if (!goalMotion.matches && scrollFrame === null) scrollFrame = requestAnimationFrame(updateScrollEffects)
+  }
+
+  function syncScrollMotion() {
+    dashboardStage.classList.toggle('has-scroll-zoom', !goalMotion.matches)
+    if (goalMotion.matches) {
+      for (const section of revealSections) section.classList.remove('is-slide-pending', 'is-sliding')
+      window.removeEventListener('scroll', scheduleScrollEffects)
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame)
+      scrollFrame = null
+    } else {
+      for (const section of pendingReveals) section.classList.add('is-slide-pending')
+      window.addEventListener('scroll', scheduleScrollEffects, {passive: true})
+      updateScrollEffects()
+    }
+  }
+
+  syncScrollMotion()
+  goalMotion.addEventListener('change', syncScrollMotion)
+  window.addEventListener('resize', scheduleScrollEffects)
+  window.addEventListener('pageshow', scheduleScrollEffects)
+
+  const activityWindow = document.querySelector('.activity-window')
+  const activityTrack = activityWindow.querySelector('.activity-track')
+  let activityInView = false
+  let activityFocused = false
+  let activityTimer = null
+  let activitySliding = false
+
+  async function slideActivityRows() {
+    if (activitySliding) return
+    const first = activityTrack.firstElementChild
+    const second = first.nextElementSibling
+    const step = second.getBoundingClientRect().top - first.getBoundingClientRect().top
+    if (step <= 0) return
+
+    activitySliding = true
+    const incoming = first.cloneNode(true)
+    incoming.classList.add('activity-incoming')
+    incoming.setAttribute('aria-hidden', 'true')
+    activityTrack.append(incoming)
+    const slide = activityTrack.animate(
+      [{transform: 'translateY(0)'}, {transform: 'translateY(-' + step + 'px)'}],
+      {duration: 360, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}
+    )
+    try {
+      await slide.finished
+      activityTrack.append(first)
+    } finally {
+      incoming.remove()
+      slide.cancel()
+      activitySliding = false
+    }
+  }
+
+  function syncActivityTimer() {
+    const canRotate = activityInView && !activityFocused &&
+      !document.hidden && !goalMotion.matches
+    if (canRotate && activityTimer === null) {
+      activityTimer = setInterval(() => { void slideActivityRows().catch(() => {}) }, 1000)
+    } else if (!canRotate && activityTimer !== null) {
+      clearInterval(activityTimer)
+      activityTimer = null
+    }
+  }
+
+  if ('IntersectionObserver' in window && typeof activityTrack.animate === 'function') {
+    const activityObserver = new IntersectionObserver(([entry]) => {
+      activityInView = entry.isIntersecting && entry.intersectionRatio >= 0.25
+      syncActivityTimer()
+    }, {threshold: [0, 0.25]})
+    activityObserver.observe(activityWindow)
+    activityWindow.addEventListener('focus', () => {
+      activityFocused = true
+      syncActivityTimer()
+    })
+    activityWindow.addEventListener('blur', () => {
+      activityFocused = false
+      syncActivityTimer()
+    })
+    document.addEventListener('visibilitychange', syncActivityTimer)
+    goalMotion.addEventListener('change', syncActivityTimer)
+  }
+
+  const siteHeader = document.querySelector('.site-header')
+  const heroNavigation = siteHeader.querySelector('.hero-nav')
+  const heroSection = document.querySelector('.hero')
+  let navFrame = null
+  let navScrollMarker = Math.max(0, window.scrollY)
+  let navFloating = false
+  let navVisible = false
+  let initialNavBottom
+
+  function measureNavigation() {
+    const height = heroNavigation.offsetHeight
+    heroSection.style.setProperty('--hero-nav-height', height + 'px')
+    initialNavBottom = parseFloat(getComputedStyle(heroSection).paddingTop)
+  }
+
+  function updateNavigation() {
+    navFrame = null
+    const scroll = Math.max(0, window.scrollY)
+    const difference = scroll - navScrollMarker
+    if (scroll <= 8) {
+      navFloating = false
+      navVisible = false
+      navScrollMarker = scroll
+    } else if (navFloating || scroll >= initialNavBottom) {
+      navFloating = true
+      if (Math.abs(difference) >= 8) {
+        navVisible = difference < 0
+        navScrollMarker = scroll
+      }
+    }
+
+    siteHeader.classList.toggle('is-floating', navFloating)
+    siteHeader.classList.toggle('is-nav-visible', navVisible)
+  }
+
+  function scheduleNavigation() {
+    if (navFrame === null) navFrame = requestAnimationFrame(updateNavigation)
+  }
+
+  function refreshNavigation() {
+    measureNavigation()
+    scheduleNavigation()
+  }
+
+  measureNavigation()
+  updateNavigation()
+  window.addEventListener('scroll', scheduleNavigation, {passive: true})
+  window.addEventListener('resize', refreshNavigation)
+  window.addEventListener('pageshow', refreshNavigation)
+  if ('ResizeObserver' in window) new ResizeObserver(refreshNavigation).observe(heroNavigation)
+
+  const hoverTargets = [
+    '.pricing-card', '.why-card', '.score-segment', '.suggestions .apply',
+    '.hero-cta', '.hero-nav-links a', '.hero-nav-links button',
+    '.footer-links li', '.footer-social',
+  ].join(', ')
+  const mouseHover = window.matchMedia('(any-hover: hover)')
+  let pointerPosition
+  let hoveredTarget
+  let hoverFrame = null
+
+  function updatePointerHover() {
+    hoverFrame = null
+    const target = pointerPosition
+      ? document.elementFromPoint(pointerPosition.x, pointerPosition.y)?.closest(hoverTargets)
+      : null
+    if (target === hoveredTarget) return
+
+    hoveredTarget?.classList.remove('is-hovered')
+    hoveredTarget = target
+    if (!target) return
+
+    if (target.classList.contains('footer-social')) {
+      const {left, top, width, height} = target.getBoundingClientRect()
+      const {x, y} = pointerPosition
+      const entryX = Math.max(0, Math.min(100, (x - left) * 100 / width))
+      const entryY = Math.max(0, Math.min(100, (y - top) * 100 / height))
+      target.style.setProperty('--entry-x', entryX + '%')
+      target.style.setProperty('--entry-y', entryY + '%')
+    }
+    target.classList.add('is-hovered')
+  }
+
+  function schedulePointerHover() {
+    if (pointerPosition && hoverFrame === null) hoverFrame = requestAnimationFrame(updatePointerHover)
+  }
+
+  function rememberPointer(event) {
+    pointerPosition = {x: event.clientX, y: event.clientY}
+    document.documentElement.classList.add('tracks-pointer')
+    schedulePointerHover()
+  }
+
+  function clearPointer() {
+    pointerPosition = null
+    if (hoverFrame !== null) cancelAnimationFrame(hoverFrame)
+    updatePointerHover()
+    document.documentElement.classList.remove('tracks-pointer')
+  }
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') rememberPointer(event)
+  }, {passive: true})
+  document.addEventListener('pointerleave', clearPointer)
+  window.addEventListener('blur', clearPointer)
+  window.addEventListener('scroll', schedulePointerHover, {passive: true})
+
+  let wheelFrame = null
+  let wheelDistance = 0
+
+  function scrollAtReadingPace(event) {
+    if (mouseHover.matches) rememberPointer(event)
+    if (goalMotion.matches || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+
+    const {scrollHeight, clientHeight, scrollTop} = document.documentElement
+    if ((event.deltaY < 0 && scrollTop <= 0) ||
+        (event.deltaY > 0 && scrollTop + clientHeight >= scrollHeight - 1)) return
+
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? clientHeight : 1
+    event.preventDefault()
+    wheelDistance += event.deltaY * unit * 0.7
+    if (wheelFrame !== null) return
+
+    wheelFrame = requestAnimationFrame(() => {
+      wheelFrame = null
+      const movement = Math.trunc(wheelDistance)
+      wheelDistance -= movement
+      if (movement) window.scrollBy({top: movement, behavior: 'instant'})
+    })
+  }
+
+  window.addEventListener('wheel', scrollAtReadingPace, {passive: false})
+</script>
+</body>
+</html>
